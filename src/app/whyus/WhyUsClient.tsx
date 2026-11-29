@@ -1,8 +1,26 @@
 "use client";
 
-import { motion, Variants, useScroll, useTransform } from "framer-motion";
-import { createElement, useRef, useState } from "react";
-import { ShieldCheck, Building2, Warehouse, Workflow, BadgeCheck, Zap, PanelsTopLeft, UsersRound, Globe2 } from "lucide-react";
+import { motion, Variants } from "framer-motion";
+import { createElement, useState } from "react";
+import { ClipboardCheck, Warehouse, Route, Award, TrendingUp, Cpu, Handshake, type LucideIcon } from "lucide-react";
+import PageHero from "../components/fx/PageHero";
+import Counter from "../components/fx/Counter";
+import DnaHelix from "../components/fx/DnaHelix";
+import MoleculeField from "../components/fx/MoleculeField";
+import LifecycleRail from "../components/fx/LifecycleRail";
+
+/* EU-style ring of stars with a check: reads as "QP certified for Europe" without borrowing any real logo */
+function EuQpMark({ size = 26 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      {Array.from({ length: 12 }).map((_, i) => {
+        const a = (i / 12) * Math.PI * 2;
+        return <circle key={i} cx={16 + Math.cos(a) * 12} cy={16 + Math.sin(a) * 12} r="1.5" fill="currentColor" />;
+      })}
+      <path d="M11 16.5l3.4 3.4L21.5 12.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "../components/navbar";
@@ -50,60 +68,52 @@ const staggerContainer: Variants = {
 
 const differentiators = [
   {
-    letter: "A",
     title: "QP Certified Facility for Europe",
     description:
       "Seveillar operates a Qualified Person (QP) certified facility, enabling full support for clinical trials across the European region with complete EU GMP compliance.",
-    icon: ShieldCheck,
+    icon: EuQpMark as unknown as LucideIcon,
   },
   {
-    letter: "B",
     title: "USFDA Audited Facility",
     description:
       "Our facility has been audited by USFDA, demonstrating our commitment to the highest quality standards, regulatory compliance, and operational excellence for global clinical trials.",
-    icon: Building2,
+    icon: ClipboardCheck,
   },
   {
-    letter: "C",
     title: "One of the Largest Facilities",
     description:
       "Seveillar offers one of the largest facilities for Labelling, Packaging, and Storage of IMPs — engineered to handle complex, large-scale clinical trials with precision and efficiency.",
     icon: Warehouse,
   },
   {
-    letter: "D",
     title: "End-to-End Clinical Supply Solutions",
     description:
       "Comprehensive services spanning trial supply planning, IMP labelling & packaging, secondary packaging, storage, global distribution, and returns & reconciliation — all under one roof.",
-    icon: Workflow,
+    icon: Route,
   },
   {
-    letter: "E",
     title: "Quality & Compliance First",
     description:
       "Operations aligned with global regulatory standards including GMP, GDP, and GCP, ensuring quality, traceability, and full supply chain compliance on every study.",
-    icon: BadgeCheck,
+    icon: Award,
   },
   {
-    letter: "F",
     title: "Scalable & Agile Operations",
     description:
       "Our infrastructure and experienced team enable management of small to large-scale trials across multiple regions with the speed and flexibility that modern clinical research demands.",
-    icon: Zap,
+    icon: TrendingUp,
   },
   {
-    letter: "G",
     title: "Technology-Driven Operations",
     description:
       "We leverage SAP ERP, in-house IRT platforms, and advanced digital monitoring solutions to ensure real-time inventory visibility, traceability, and seamless clinical supply management.",
-    icon: PanelsTopLeft,
+    icon: Cpu,
   },
   {
-    letter: "H",
     title: "Customer-Centric Approach",
     description:
       "We operate as an extension of your team, offering customized, responsive, and reliable support for every clinical trial — from protocol review through final reconciliation.",
-    icon: UsersRound,
+    icon: Handshake,
   },
 ];
 
@@ -155,112 +165,50 @@ export default function WhyUsClient() {
         {/* ============================================================ */}
 {/* HERO SECTION */}
 {/* ============================================================ */}
-<section className="relative overflow-hidden min-h-[72vh] flex items-center pt-24 pb-12">
-
-  {/* ORIGINAL BACKGROUND IMAGE */}
-  <div className="absolute inset-0">
-    <Image
-      src="/images/seveillar-50.webp"
-      alt="Why Choose Seveillar"
-      fill
-      sizes="100vw"
-      className="object-cover"
-      priority
-    />
-  </div>
-
-  {/* CONTENT */}
-  <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-16 lg:px-20 w-full">
-    <div className="grid lg:grid-cols-[1fr_0.8fr] gap-16 items-center">
-
-      {/* LEFT */}
-      <div className="pt-8">
-
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9 }}
-          className="text-3xl md:text-4xl lg:text-[4rem] font-bold leading-[0.92] tracking-[-0.05em] text-white"
-        >
-          Your Trusted Partner
-          <span className="block text-[#E95A25] mt-1">
-            For Global Clinical
-          </span>
-          <span className="block text-white">
-            Trial Supply Solutions
-          </span>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.15 }}
-          className="mt-8 text-lg md:text-[19px] text-white leading-relaxed font-light max-w-2xl"
-        >
-          At Seveillar Clinical Supplies Services Pvt. Ltd., we deliver reliable,
-          compliant, and efficient clinical trial supply solutions designed to support
-          global clinical research.
-        </motion.p>
-
+<PageHero
+  crumb="Why Us"
+  eyebrow="Why Seveillar"
+  title={<>Your Trusted Partner <span className="block text-[#E95A25]">For Global Clinical</span>Trial Supply Solutions</>}
+  subtitle="At Seveillar Clinical Supplies Services Pvt. Ltd., we deliver reliable, compliant, and efficient clinical trial supply solutions designed to support global clinical research."
+  aside={
+    <div className="hidden flex-col gap-5 lg:flex">
+      {[
+        { label: "USFDA Audited", sub: "Regulatory Excellence", icon: ClipboardCheck },
+        { label: "QP Certified", sub: "EU GMP Compliance", icon: EuQpMark as unknown as LucideIcon },
+        { label: "35,000 Sq. Ft", sub: "GMP Facility", icon: Warehouse },
+      ].map((item, i) => (
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.25 }}
-          className="flex flex-wrap gap-10 mt-10"
+          key={item.label}
+          initial={{ opacity: 0, x: 40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.5 + i * 0.15, duration: 0.7 }}
+          className="sv-shine relative flex items-center justify-between overflow-hidden rounded-[28px] border border-white/15 bg-white/[0.07] px-7 py-6 backdrop-blur-md"
         >
-          {[
-            ["600+", "GLOBAL STUDIES"],
-            ["100+", "SPONSORS SERVED"],
-            ["1,200", "PALLET CAPACITY"],
-          ].map((item, i) => (
-            <div key={i}>
-              <h3 className="text-3xl md:text-4xl font-bold text-[#E95A25] tracking-[-0.04em]">
-                {item[0]}
-              </h3>
-              <p className="mt-2 text-white uppercase tracking-[0.15em] text-[11px]">
-                {item[1]}
-              </p>
-            </div>
-          ))}
-        </motion.div>
-
-      </div>
-
-      {/* RIGHT */}
-      <motion.div
-        initial={{ opacity: 0, x: 40 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 1 }}
-        className="relative hidden lg:flex flex-col gap-5"
-      >
-        {[
-          { label: "USFDA Audited", sub: "Regulatory Excellence" },
-          { label: "QP Certified", sub: "EU GMP Compliance" },
-          { label: "35,000 Sq. Ft", sub: "GMP Facility" },
-        ].map((item, i) => (
-          <div
-            key={i}
-            className="relative overflow-hidden rounded-[28px] border border-white/20 bg-white/10 backdrop-blur-sm px-7 py-6 flex items-center justify-between"
-          >
-            <div>
-              <p className="text-white uppercase tracking-[0.2em] text-[10px] mb-1">
-                {item.sub}
-              </p>
-              <h4 className="text-2xl font-bold text-white">
-                {item.label}
-              </h4>
-            </div>
-
-            <div className="w-12 h-12 rounded-2xl bg-[#E95A25] flex items-center justify-center">
-              <div className="w-3 h-3 rounded-full bg-white" />
-            </div>
+          <div>
+            <p className="mb-1 text-[10px] uppercase tracking-[0.2em] text-white/60">{item.sub}</p>
+            <h4 className="text-2xl font-bold text-white">{item.label}</h4>
           </div>
-        ))}
-      </motion.div>
-
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E95A25] text-white shadow-[0_10px_30px_rgba(233,90,37,0.4)]">
+            {createElement(item.icon, { size: 22, strokeWidth: 1.7 })}
+          </span>
+        </motion.div>
+      ))}
     </div>
+  }
+>
+  <div className="mt-10 flex flex-wrap gap-10">
+    {[
+      ["600+", "Global Studies"],
+      ["100+", "Sponsors Served"],
+      ["1,200+", "Pallet Capacity"],
+    ].map(([n, l]) => (
+      <div key={l}>
+        <p className="text-3xl font-bold tracking-[-0.04em] text-[#E95A25] md:text-4xl"><Counter value={n} /></p>
+        <p className="mt-2 text-[11px] uppercase tracking-[0.15em] text-white">{l}</p>
+      </div>
+    ))}
   </div>
-</section>
+</PageHero>
 
         {/* ============================================================ */}
         {/* OUR KEY DIFFERENTIATORS                                        */}
@@ -314,16 +262,10 @@ export default function WhyUsClient() {
                 >
                   <div className="absolute top-0 right-0 w-28 h-28 rounded-full bg-[#E95A25]/5 blur-[60px]" />
 
-                  {/* Letter badge */}
-                  <div className={`relative z-10 inline-flex items-center justify-center w-12 h-12 rounded-2xl font-bold text-xl mb-6 transition-all duration-500
-                    ${hoveredCard === index ? "bg-[#E95A25] text-white" : "bg-[#E95A25]/10 text-[#E95A25]"}`}>
-                    {item.letter}
-                  </div>
-
-                  {/* Icon */}
-                  <div className={`relative z-10 mb-5 transition-colors duration-500
-                    ${hoveredCard === index ? "text-[#E95A25]" : "text-[#4C292F]"}`}>
-                    {createElement(item.icon, { className: "w-6 h-6", strokeWidth: 2 })}
+                  {/* Service-specific icon */}
+                  <div className={`relative z-10 mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl transition-all duration-500
+                    ${hoveredCard === index ? "bg-[#E95A25] text-white rotate-[-6deg] scale-110 shadow-[0_12px_30px_rgba(233,90,37,0.45)]" : "bg-white text-[#E95A25] border border-[#FAD1C3] shadow-sm"}`}>
+                    {createElement(item.icon, { size: 26, strokeWidth: 1.6 })}
                   </div>
 
                   <h3 className={`relative z-10 text-xl font-bold leading-tight mb-4 transition-colors duration-500
@@ -345,29 +287,16 @@ export default function WhyUsClient() {
         {/* ============================================================ */}
         <section className="relative py-28 overflow-hidden bg-[#28151B]">
           <div className="absolute inset-0">
-            <Image
-              src="/images/seveillar-70.webp"
-              alt="Capabilities"
-              fill
-              sizes="100vw"
-              className="object-cover opacity-[0.06]"
-            />
+
           </div>
           <div className="absolute inset-0 bg-gradient-to-b from-[#28151B] via-[#4C292F]/60 to-[#28151B]" />
+          <MoleculeField tone="dark" density={8} />
           <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-[#E95A25]/8 blur-[120px]" />
           <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] rounded-full bg-[#28151B]/20 blur-[120px]" />
 
           <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-16 lg:px-20">
-            <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-20 items-start">
-
-              {/* Left */}
-              <motion.div
-                variants={fadeInLeft}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-                className="lg:sticky lg:top-32"
-              >
+            <div className="grid items-end gap-12 lg:grid-cols-2 lg:gap-20">
+              <motion.div variants={fadeInLeft} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
                 <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-white/10 border border-white/10 backdrop-blur-xl mb-8">
                   <div className="w-2 h-2 rounded-full bg-[#E95A25]" />
                   <span className="text-white uppercase tracking-[0.25em] text-[11px] font-medium">
@@ -379,59 +308,15 @@ export default function WhyUsClient() {
                   <span className="block text-[#E95A25]">Operational</span>
                   Excellence
                 </h2>
-                <p className="mt-8 text-lg text-white/68 leading-relaxed font-light">
-                  From proprietary IRT platforms and SAP-driven supply chain management to
-                  in-house blinding technologies and global depot networks, our capabilities
-                  are purpose-built for complex multinational studies.
-                </p>
-
-                {/* Image */}
-                <div className="relative mt-12 overflow-hidden rounded-[28px] h-[260px] border border-white/10">
-                  <Image
-                    src="/images/seveillar-67.webp"
-                    alt="Capabilities facility"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#28151B]/90 via-[#28151B]/30 to-transparent" />
-                  <div className="absolute bottom-6 left-6 right-6">
-                    <div className="w-10 h-[3px] bg-[#E95A25] rounded-full mb-3" />
-                    <p className="text-white font-semibold leading-tight">
-                      35,000 Sq. Ft GMP Certified Facility
-                    </p>
-                  </div>
-                </div>
               </motion.div>
-
-              {/* Right – capability cards */}
-              <motion.div
-                variants={staggerContainer}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.1 }}
-                className="grid gap-5"
-              >
-                {capabilities.map((cap, i) => (
-                  <motion.div
-                    key={i}
-                    variants={fadeInRight}
-                    className="group relative overflow-hidden rounded-[28px] border border-white/10 bg-white/5 backdrop-blur-xl p-7 hover:border-[#E95A25]/30 hover:bg-white/8 transition-all duration-500"
-                  >
-                    <div className="absolute top-0 right-0 w-20 h-20 rounded-full bg-[#E95A25]/8 blur-[50px]" />
-                    <div className="relative z-10 flex items-start gap-5">
-                      <div className="w-12 h-12 rounded-2xl bg-[#E95A25] flex items-center justify-center flex-shrink-0 shadow-[0_12px_30px_rgba(233,90,37,0.3)]">
-                        <span className="text-white font-bold text-sm">{String(i + 1).padStart(2, "0")}</span>
-                      </div>
-                      <div>
-                        <h3 className="text-xl font-bold text-white mb-2">{cap.title}</h3>
-                        <p className="text-white/65 leading-relaxed text-sm">{cap.text}</p>
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
-              </motion.div>
-
+              <motion.p variants={fadeInRight} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} className="text-lg text-white/70 leading-relaxed font-light lg:pb-2">
+                From proprietary IRT platforms and SAP-driven supply chain management to
+                in-house blinding technologies and global depot networks, our capabilities
+                are purpose-built for complex multinational studies.
+              </motion.p>
+            </div>
+            <div className="relative mt-14 h-40 md:h-48" aria-hidden="true">
+              <DnaHelix orientation="horizontal" pairs={46} speed={0.8} />
             </div>
           </div>
         </section>
@@ -489,36 +374,9 @@ export default function WhyUsClient() {
                 </div>
               </motion.div>
 
-              {/* Right image stack */}
-              <motion.div
-                variants={fadeInRight}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-                className="relative"
-              >
-                <div className="relative overflow-hidden rounded-[34px] h-[520px] shadow-[0_30px_80px_rgba(0,0,0,0.12)]">
-                  <Image
-                    src="/images/seveillar-74.webp"
-                    alt="Clinical Supply Operations"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 45vw"
-                    className="object-cover"
-                  />
-                </div>
-
-                {/* Floating badge */}
-                <div className="absolute -bottom-10 -left-8 bg-[#28151B] rounded-[28px] p-7 w-[260px] border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.25)]">
-                  <div className="w-12 h-12 rounded-2xl bg-[#E95A25] flex items-center justify-center mb-5">
-                    <Globe2 className="w-6 h-6 text-white" aria-hidden="true" />
-                  </div>
-                  <h3 className="text-3xl font-bold text-white">600+</h3>
-                  <p className="mt-2 text-white/60 text-sm leading-relaxed">
-                    Clinical studies delivered across global regions
-                  </p>
-                </div>
+              <motion.div variants={fadeInRight} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
+                <LifecycleRail />
               </motion.div>
-
             </div>
           </div>
         </section>
@@ -678,13 +536,13 @@ export default function WhyUsClient() {
         {/* ============================================================ */}
         <section className="relative overflow-hidden py-32">
           <Image
-            src="/images/seveillar-77.webp"
-            alt="Partner With Seveillar"
+            src="/images/facility-exterior.webp"
+            alt="Seveillar facility exterior"
             fill
             sizes="100vw"
-            className="object-cover"
+            className="sv-drift object-cover object-[center_40%]"
           />
-          <div className="absolute inset-0 bg-[#28151B]/87" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#28151B]/80 via-[#28151B]/65 to-[#28151B]/85" />
           <div className="absolute top-[-10%] right-[-5%] w-[400px] h-[400px] rounded-full bg-[#E95A25]/10 blur-[100px]" />
 
           <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">

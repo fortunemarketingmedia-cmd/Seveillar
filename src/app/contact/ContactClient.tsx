@@ -12,6 +12,7 @@ import type { FormEvent } from "react";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import ScrollProgress from "../components/ScrollProgress";
+import PageHero from "../components/fx/PageHero";
 
 // Animation variants with proper Framer Motion types
 const fadeInUp: Variants = {
@@ -94,51 +95,42 @@ export default function ContactClient() {
       <Navbar />
       <main className="bg-white">
         
-        {/* ================= HERO SECTION ================= */}
-        {/* Banner (Hero) Background: #FFF5F0 (pale orange tint) per specification */}
-        <section className="relative h-[40vh] md:h-[72vh] flex items-center justify-center overflow-hidden bg-[#FFF5F0]">
-          
-          {/* Background - OPTIMIZED: removed expensive scale animation */}
-          <motion.div
-            className="absolute inset-0 bg-cover bg-center"
-            style={{
-              backgroundImage:
-                "url('/images/seveillar-92.webp')",
-            }}
-            initial={{ opacity: 0.8 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.5, ease: [0.25, 0.25, 0, 1] }}
-          />
-
-          {/* Overlay - using dark brown */}
-          <div className="absolute inset-0 bg-[#28151B]/55" />
-
-          {/* Content */}
-          <motion.div 
-            className="relative z-10 text-center px-6"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-          >
-            <motion.p 
-              className="text-[#E95A25] uppercase tracking-[0.3em] text-sm mb-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-            >
-              Contact Us
-            </motion.p>
-
-            <h1 className="text-4xl md:text-6xl font-bold text-white">
-              Get In Touch
-            </h1>
-
-            <p className="mt-5 text-gray-200 max-w-2xl mx-auto text-base md:text-lg leading-relaxed">
-              We are here to support your clinical supply and pharmaceutical
-              requirements with reliable global solutions.
-            </p>
-          </motion.div>
-        </section>
+        {/* ================= HERO SECTION (photo-free, animated) ================= */}
+        <PageHero
+          crumb="Contact Us"
+          eyebrow="Contact Us"
+          title={<>Get In <span className="text-[#E95A25]">Touch</span></>}
+          subtitle="We are here to support your clinical supply and pharmaceutical requirements with reliable global solutions."
+          aside={
+            <div className="relative mx-auto max-w-md">
+              <div className="relative overflow-hidden rounded-[30px] border border-white/15 bg-white/[0.07] p-7 backdrop-blur-xl">
+                <div className="flex items-center gap-4">
+                  <span className="relative flex h-14 w-14 items-center justify-center">
+                    <span className="absolute inset-0 animate-ping rounded-full bg-[#E95A25]/40 [animation-duration:2.4s]" />
+                    <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#E95A25] text-white shadow-[0_10px_30px_rgba(233,90,37,0.5)]">
+                      <MapPin className="h-6 w-6" />
+                    </span>
+                  </span>
+                  <div>
+                    <p className="text-[11px] uppercase tracking-[0.25em] text-white/55">Visit us</p>
+                    <p className="text-lg font-semibold text-white">Plot D-219, Ranjangaon MIDC</p>
+                    <p className="text-sm text-white/60">Pune - 412220, India</p>
+                  </div>
+                </div>
+                <div className="mt-6 grid gap-3">
+                  <a href="tel:+919923129073" className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-[#1C0F13]/50 px-4 py-3 text-white transition-colors hover:border-[#E95A25]/50">
+                    <Phone className="h-4 w-4 text-[#E95A25]" /> +91 99231 29073
+                    <ArrowRight className="ml-auto h-4 w-4 opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100" />
+                  </a>
+                  <a href="mailto:somnath.sakore@seveillar.com" className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-[#1C0F13]/50 px-4 py-3 text-white transition-colors hover:border-[#E95A25]/50">
+                    <Mail className="h-4 w-4 text-[#E95A25]" /> <span className="truncate">somnath.sakore@seveillar.com</span>
+                    <ArrowRight className="ml-auto h-4 w-4 flex-shrink-0 opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          }
+        />
 
         {/* ================= MAP ================= */}
         <section className="w-full">

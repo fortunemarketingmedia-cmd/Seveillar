@@ -6,7 +6,10 @@ import Link from "next/link";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import ScrollProgress from "../components/ScrollProgress";
-import { Activity, ThermometerSnowflake, PackageCheck } from "lucide-react";
+import { Activity, ThermometerSnowflake, PackageCheck, BookOpenText, PillBottle, Tablets, Boxes, Radar, Network, Database, ScanEye, BellRing } from "lucide-react";
+import PageHero from "../components/fx/PageHero";
+import MoleculeField from "../components/fx/MoleculeField";
+import LiveMonitorPanel from "../components/fx/LiveMonitorPanel";
 
 // Animation variants (memoized outside component)
 const fadeInUp: Variants = {
@@ -53,107 +56,13 @@ export default function FacilityClient() {
         {/* ================================================= */}
 {/* FACILITY HERO SECTION */}
 {/* ================================================= */}
-<section className="relative overflow-hidden min-h-[72vh] flex items-center pt-24 pb-10">
-
-  {/* ORIGINAL BACKGROUND IMAGE */}
-  <div className="absolute inset-0">
-    <Image
-      src="/images/seveillar-86.webp"
-      alt="Facility Background"
-      fill
-      sizes="100vw"
-      className="object-cover"
-      priority
-    />
-    <div className="absolute inset-0 bg-[#28151B]/65" />
-  </div>
-
-  {/* CONTENT */}
-  <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-16 lg:px-20 w-full">
-    <div className="grid lg:grid-cols-[1fr_0.85fr] gap-14 items-center">
-
-      {/* LEFT CONTENT */}
-      <div className="pt-8">
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9 }}
-          className="text-3xl md:text-4xl lg:text-[4rem] font-bold leading-[0.92] tracking-[-0.05em] text-white"
-        >
-          Facility, Infrastructure
-          <span className="block text-[#E95A25]">
-            & Global Operations
-          </span>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.1 }}
-          className="mt-7 text-lg md:text-[19px] text-white leading-relaxed font-light max-w-2xl"
-        >
-          Seveillar operates advanced cGMP-compliant
-          infrastructure supporting clinical packaging,
-          cold-chain storage, warehousing,
-          labeling, and worldwide clinical
-          trial distribution operations.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.2 }}
-          className="flex flex-wrap gap-10 mt-10"
-        >
-          {[
-            ['35,000', 'SQ. FT FACILITY'],
-            ['1200+', 'PALLET CAPACITY'],
-            ['24/7', 'MONITORING'],
-          ].map((item, index) => (
-            <div key={index}>
-              <h3 className="text-3xl md:text-4xl font-bold text-[#E95A25] tracking-[-0.04em]">
-                {item[0]}
-              </h3>
-              <p className="mt-2 text-white uppercase tracking-[0.15em] text-[11px]">
-                {item[1]}
-              </p>
-            </div>
-          ))}
-        </motion.div>
-      </div>
-
-      {/* RIGHT IMAGE */}
-      <motion.div
-        initial={{ opacity: 0, x: 40 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 1 }}
-        className="relative flex justify-center lg:justify-end"
-      >
-        <div className="relative overflow-hidden rounded-[34px] w-full max-w-[720px] h-[360px] border border-white/20 shadow-[0_30px_80px_rgba(0,0,0,0.25)]">
-          <Image
-            src="/images/seveillar-77.webp"
-            alt="Clinical Facility"
-            fill
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#28151B]/90 via-[#28151B]/45 to-transparent" />
-
-          <div className="relative z-10 h-full flex flex-col justify-end p-8">
-            <div className="w-14 h-[3px] bg-[#E95A25] rounded-full mb-5" />
-            <h3 className="text-3xl font-bold text-white leading-tight">
-              Advanced cGMP Infrastructure
-            </h3>
-            <p className="mt-4 text-white leading-relaxed">
-              Purpose-built operational facility supporting global clinical supply management workflows.
-            </p>
-          </div>
-        </div>
-      </motion.div>
-
-    </div>
-  </div>
-</section>
+<PageHero
+  crumb="Facility & Infrastructure"
+  eyebrow="cGMP Infrastructure · Pune, India"
+  title={<>Facility, Infrastructure <span className="block text-[#E95A25]">&amp; Global Operations</span></>}
+  subtitle="Seveillar operates advanced cGMP-compliant infrastructure supporting clinical packaging, cold-chain storage, warehousing, labeling, and worldwide clinical trial distribution operations."
+  aside={<LiveMonitorPanel />}
+/>
 
         {/* ================================================= */}
         {/* FACILITY OVERVIEW SECTION - OPTIMIZED */}
@@ -161,9 +70,9 @@ export default function FacilityClient() {
         {/* About/Overview Background: #FFFFFF per specification */}
         <section className="relative py-28 bg-white overflow-hidden">
           <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-[#E95A25]/5 blur-[120px]" />
-          
+
           <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-16 lg:px-20">
-            <div className="grid lg:grid-cols-[0.95fr_1.05fr] gap-20 items-center">
+            <div className="grid lg:grid-cols-[0.95fr_1.05fr] gap-24 items-center">
               {/* LEFT IMAGES */}
               <motion.div
                 variants={fadeInLeft}
@@ -172,23 +81,38 @@ export default function FacilityClient() {
                 viewport={{ once: true, amount: 0.2 }}
                 className="relative"
               >
-                <div className="relative overflow-hidden rounded-[34px] h-[560px] shadow-[0_30px_80px_rgba(0,0,0,0.12)]">
-                  <Image
-                    src="/images/seveillar-78.webp"
-                    alt="Clinical Facility"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="absolute -bottom-10 -right-8 md:right-[-40px] bg-[#4C292F] rounded-[30px] p-8 w-[280px] border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.25)]">
-                  <div className="w-14 h-14 rounded-2xl bg-[#E95A25] flex items-center justify-center mb-6">
-                    <Activity className="w-7 h-7 text-white" aria-hidden="true" />
+                <div className="relative">
+                  <div className="absolute -left-4 -top-4 h-full w-full rounded-[38px] border-2 border-[#E95A25]/30" aria-hidden="true" />
+                  <div className="group relative h-[460px] overflow-hidden rounded-[34px] shadow-[0_30px_80px_rgba(0,0,0,0.14)] md:h-[520px]">
+                    <Image src="/images/facility-exterior.webp" alt="Seveillar Clinical Supplies Services facility in Ranjangaon MIDC, Pune" fill sizes="(max-width: 1024px) 100vw, 50vw" className="sv-drift object-cover" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#28151B]/55 via-transparent to-transparent" />
+                    <div className="absolute left-6 top-6 rounded-full bg-white/90 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#28151B] backdrop-blur">
+                      Ranjangaon MIDC · Pune
+                    </div>
                   </div>
-                  <h3 className="text-4xl font-bold text-white">24/7</h3>
-                  <p className="mt-3 text-white/65 leading-relaxed">
-                    Real-time environmental monitoring and validated operational systems.
-                  </p>
+                  <div className="absolute -right-6 -top-10 hidden h-36 w-52 overflow-hidden rounded-3xl border-4 border-white shadow-[0_20px_50px_rgba(0,0,0,0.2)] sm:block">
+                    <Image src="/images/cold-storage.webp" alt="Controlled storage area inside the Seveillar facility" fill sizes="224px" className="object-cover" />
+                  </div>
+
+                  {/* 24/7 monitoring card */}
+                  <div className="relative mt-16 overflow-hidden rounded-[28px] bg-[#28151B] p-7 text-white shadow-[0_30px_70px_rgba(40,21,27,0.3)] sm:absolute sm:-bottom-24 sm:right-[-32px] sm:mt-0 sm:w-[280px]">
+                    <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#E95A25]/30 blur-3xl" />
+                    <div className="relative flex items-center justify-between">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E95A25] shadow-[0_10px_30px_rgba(233,90,37,0.45)]">
+                        <Activity className="h-6 w-6" aria-hidden="true" />
+                      </span>
+                      <span className="flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-300">
+                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" /> Live
+                      </span>
+                    </div>
+                    <p className="relative mt-5 text-5xl font-bold tracking-tight">24/7</p>
+                    <svg viewBox="0 0 240 30" className="relative mt-2 h-7 w-full" aria-hidden="true">
+                      <path className="sv-ecg" d="M0 16 H70 L78 16 L84 4 L92 28 L98 10 L104 16 H170 L176 16 L182 6 L188 26 L194 16 H240" fill="none" stroke="#E95A25" strokeWidth="2" strokeLinejoin="round" />
+                    </svg>
+                    <p className="relative mt-3 text-sm leading-relaxed text-white/70">
+                      Real-time environmental monitoring and validated operational systems.
+                    </p>
+                  </div>
                 </div>
               </motion.div>
 
@@ -206,7 +130,7 @@ export default function FacilityClient() {
                   </span>
                 </div>
                 <h2 className="text-5xl md:text-6xl font-bold text-[#28151B] leading-[0.95] tracking-[-0.04em]">
-                  Engineered For Reliable Clinical
+                  Engineered For Clinical
                   <span className="block text-[#4C292F]">Trial Operations</span>
                 </h2>
                 <p className="mt-8 text-lg text-[#5A3A3E] leading-relaxed font-light">
@@ -224,23 +148,6 @@ export default function FacilityClient() {
                   and validated operational workflows
                   supporting multinational clinical studies.
                 </p>
-
-                <div className="grid grid-cols-2 gap-6 mt-12">
-                  {[
-                    ['35,000', 'Sq. Ft Infrastructure'],
-                    ['1200+', 'Pallet Storage'],
-                    ['5-Star', 'Industrial Zone'],
-                    ['GDP/GMP', 'Operational Compliance'],
-                  ].map((item, index) => (
-                    <div key={index} className="relative overflow-hidden rounded-[24px] border border-[#FAD1C3]/50 bg-[#FAF7F2] p-6">
-                      <div className="absolute top-0 right-0 w-24 h-24 rounded-full bg-[#E95A25]/5 blur-[50px]" />
-                      <div className="relative z-10">
-                        <h3 className="text-3xl font-bold text-[#4C292F]">{item[0]}</h3>
-                        <p className="mt-2 text-[#5A3A3E] text-sm uppercase tracking-[0.15em]">{item[1]}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
               </motion.div>
             </div>
           </div>
@@ -252,15 +159,9 @@ export default function FacilityClient() {
         {/* Using dark brown background with orange accents */}
         <section className="relative py-28 overflow-hidden bg-[#28151B]">
           <div className="absolute inset-0">
-            <Image
-              src="/images/seveillar-84.webp"
-              alt="Cold Chain Infrastructure"
-              fill
-              sizes="100vw"
-              className="object-cover opacity-[0.06]"
-            />
+
           </div>
-          <div className="absolute inset-0 bg-gradient-to-b from-[#28151B] via-[#28151B] to-[#28151B]" />
+          <MoleculeField tone="dark" density={8} />
           <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-[#E95A25]/10 blur-[120px]" />
 
           <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-16 lg:px-20">
@@ -288,15 +189,9 @@ export default function FacilityClient() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.2 }}
-                className="relative overflow-hidden rounded-[36px] border border-white/10 min-h-[540px]"
-              >
-                <Image
-                  src="/images/seveillar-80.webp"
-                  alt="Cold Storage"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover"
-                />
+                className="relative overflow-hidden rounded-[36px] border border-white/10 min-h-[540px] bg-[#4C292F]"
+              ><Image src="/images/cold-storage.webp" alt="Seveillar cold storage room" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+
                 <div className="absolute inset-0 bg-gradient-to-t from-[#28151B]/95 via-[#28151B]/45 to-transparent" />
                 <div className="relative z-10 h-full flex flex-col justify-between p-10">
                   <div className="flex items-start justify-between">
@@ -309,6 +204,11 @@ export default function FacilityClient() {
                   </div>
                   <div>
                     <h3 className="text-4xl font-bold text-white leading-tight">Advanced Cold Chain Infrastructure</h3>
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {['15°C – 25°C', '2°C – 8°C', '−15°C – −25°C', '−80°C'].map((range) => (
+                        <span key={range} className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-white backdrop-blur">{range}</span>
+                      ))}
+                    </div>
                     <p className="mt-6 text-white/70 text-lg leading-relaxed max-w-2xl">
                       Dedicated temperature-controlled environments designed for pharmaceutical and clinical trial
                       material storage with uninterrupted monitoring, backup systems, and validated operational controls.
@@ -323,17 +223,20 @@ export default function FacilityClient() {
                   {
                     title: '2°C to 8°C Storage',
                     desc: 'Controlled cold-room environments for sensitive clinical products.',
-                    image: '/images/seveillar-83.webp',
+                    image: '/images/cold-room-2-8.webp',
+                    alt: 'Walk-in cold room with shelved clinical trial supply cartons',
                   },
                   {
                     title: '-20°C Freezer Systems',
                     desc: 'Deep freezer storage with backup systems and monitoring.',
-                    image: '/images/seveillar-77.webp',
+                    image: '/images/freezer-20.webp',
+                    alt: 'Row of pharmaceutical-grade freezers',
                   },
                   {
                     title: 'Real-Time Environmental Monitoring',
                     desc: 'Continuous environmental monitoring and alarm systems.',
-                    image: '/images/seveillar-53.webp',
+                    image: '/images/temp-monitoring.webp',
+                    alt: 'Digital temperature monitor reading 5.0°C in a cold room',
                   },
                 ].map((item, index) => (
                   <motion.div
@@ -342,17 +245,11 @@ export default function FacilityClient() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.08 }}
-                    className="group relative overflow-hidden rounded-[30px] border border-white/10 min-h-[155px]"
+                    className="group relative overflow-hidden rounded-[30px] border border-white/10 bg-[#4C292F] min-h-[168px]"
                   >
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-r from-[#28151B]/95 to-[#28151B]/55" />
-                    <div className="relative z-10 h-full flex flex-col justify-end p-8">
+                    <Image src={item.image} alt={item.alt} fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-110" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#28151B]/90 via-[#28151B]/50 to-transparent" />
+                    <div className="relative z-10 h-full flex flex-col justify-end p-8 max-w-[75%]">
                       <h3 className="text-2xl font-bold text-white">{item.title}</h3>
                       <p className="mt-3 text-white/65 leading-relaxed">{item.desc}</p>
                     </div>
@@ -396,16 +293,56 @@ export default function FacilityClient() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.2 }}
-                className="relative overflow-hidden rounded-[36px] min-h-[620px]"
+                className="relative overflow-hidden rounded-[36px] min-h-[460px] bg-[#4C292F]"
               >
-                <Image
-                  src="/images/seveillar-55.webp"
-                  alt="Packaging Facility"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#4C292F]/95 via-[#4C292F]/40 to-transparent" />
+                <div className="absolute inset-0 supply-grid opacity-20" />
+                {/* animated clinical label */}
+                <div className="absolute right-6 top-24 hidden w-[260px] md:block" aria-hidden="true">
+                  <motion.div
+                    initial={{ y: 30, opacity: 0, rotate: -6 }}
+                    whileInView={{ y: 0, opacity: 1, rotate: -4 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.9, delay: 0.3 }}
+                    className="sv-float rounded-2xl bg-white p-5 shadow-[0_30px_60px_rgba(0,0,0,0.35)]"
+                    style={{ animationDuration: "12s" }}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#E95A25]">Clinical Trial Use Only</span>
+                      <span className="rounded bg-[#28151B] px-1.5 py-0.5 text-[8px] font-bold text-white">EN · DE · FR</span>
+                    </div>
+                    <div className="mt-3 space-y-1.5">
+                      {[92, 70, 84, 56].map((w, i) => (
+                        <motion.div key={i} className="h-1.5 rounded-full bg-[#28151B]/15" initial={{ width: 0 }} whileInView={{ width: `${w}%` }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.8 + i * 0.15 }} />
+                      ))}
+                    </div>
+                    <div className="mt-4 flex items-end justify-between">
+                      <div className="flex h-10 items-end gap-[2px]">
+                        {[3, 1, 2, 1, 3, 2, 1, 1, 3, 1, 2, 3, 1, 2, 1, 3, 1, 2, 2, 1, 3].map((b, i) => (
+                          <motion.span key={i} className="block bg-[#28151B]" style={{ width: b }} initial={{ height: 0 }} whileInView={{ height: 40 }} viewport={{ once: true }} transition={{ duration: 0.3, delay: 1.3 + i * 0.03 }} />
+                        ))}
+                      </div>
+                      <div className="text-right">
+                        <p className="text-[8px] uppercase tracking-[0.2em] text-[#5A3A3E]">Kit No.</p>
+                        <p className="font-mono text-sm font-bold text-[#28151B]">000-1247</p>
+                      </div>
+                    </div>
+                  </motion.div>
+                  <motion.div
+                    initial={{ y: 40, opacity: 0, rotate: 8 }}
+                    whileInView={{ y: 0, opacity: 1, rotate: 6 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.9, delay: 0.6 }}
+                    className="-mt-6 ml-16 w-40 rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-md"
+                  >
+                    <div className="grid grid-cols-4 gap-2">
+                      {Array.from({ length: 8 }).map((_, i) => (
+                        <motion.span key={i} className="aspect-square rounded-full border border-white/40 bg-white/20" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 1.2 + i * 0.08, type: "spring" }} />
+                      ))}
+                    </div>
+                    <p className="mt-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-white/70">Blinded blister</p>
+                  </motion.div>
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#4C292F]/95 via-[#4C292F]/30 to-transparent" />
                 <div className="relative z-10 h-full flex flex-col justify-between p-10">
                   <div className="flex items-center justify-between">
                     <div className="bg-white/10 backdrop-blur-xl border border-white/10 rounded-2xl px-5 py-3">
@@ -431,17 +368,17 @@ export default function FacilityClient() {
                   {
                     title: 'Booklet Labeling',
                     desc: 'Multilingual booklet label generation and application.',
-                    image: '/images/seveillar-77.webp',
+                    icon: BookOpenText,
                   },
                   {
                     title: 'Blister Packaging',
                     desc: 'Clinical blister packaging with validated workflows.',
-                    image: '/images/seveillar-54.webp',
+                    icon: Tablets,
                   },
                   {
                     title: 'Bottle Packaging',
                     desc: 'Automated bottle packaging and secondary packaging systems.',
-                    image: '/images/seveillar-83.webp',
+                    icon: PillBottle,
                   },
                 ].map((item, index) => (
                   <motion.div
@@ -450,19 +387,17 @@ export default function FacilityClient() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.08 }}
-                    className="group relative overflow-hidden rounded-[30px] min-h-[175px]"
+                    className="group relative overflow-hidden rounded-[30px] min-h-[175px] border border-[#FAD1C3]/60 bg-white transition-all duration-500 hover:-translate-y-1 hover:border-[#E95A25]/40 hover:shadow-[0_24px_60px_rgba(233,90,37,0.12)]"
                   >
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-r from-[#4C292F]/92 to-[#4C292F]/55" />
-                    <div className="relative z-10 h-full flex flex-col justify-end p-8">
-                      <h3 className="text-2xl font-bold text-white">{item.title}</h3>
-                      <p className="mt-3 text-white/65 leading-relaxed">{item.desc}</p>
+                    <item.icon aria-hidden="true" strokeWidth={0.8} className="absolute -right-6 -bottom-6 h-36 w-36 text-[#E95A25]/[0.07] transition-transform duration-700 group-hover:-rotate-12" />
+                    <div className="relative z-10 h-full flex items-center gap-6 p-8">
+                      <span className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-2xl bg-[#E95A25]/10 text-[#E95A25] transition-colors duration-300 group-hover:bg-[#E95A25] group-hover:text-white">
+                        <item.icon size={28} strokeWidth={1.5} />
+                      </span>
+                      <div>
+                      <h3 className="text-2xl font-bold text-[#28151B]">{item.title}</h3>
+                      <p className="mt-2 text-[#5A3A3E] leading-relaxed">{item.desc}</p>
+                      </div>
                     </div>
                   </motion.div>
                 ))}
@@ -478,13 +413,7 @@ export default function FacilityClient() {
         {/* Using dark brown background */}
         <section className="relative py-28 overflow-hidden bg-[#4C292F]">
           <div className="absolute inset-0">
-            <Image
-              src="/images/seveillar-74.webp"
-              alt="Global Logistics"
-              fill
-              sizes="100vw"
-              className="object-cover opacity-[0.05]"
-            />
+
           </div>
           <div className="absolute inset-0 bg-gradient-to-b from-[#4C292F] via-[#4C292F] to-[#4C292F]" />
           <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] rounded-full bg-[#E95A25]/10 blur-[120px]" />
@@ -553,13 +482,7 @@ export default function FacilityClient() {
         {/* Services Offered Background: #FFF8F5 (very pale orange) per specification */}
         <section className="relative py-28 overflow-hidden bg-[#FFF8F5]">
           <div className="absolute inset-0">
-            <Image
-              src="/images/seveillar-70.webp"
-              alt="Compliance Systems"
-              fill
-              sizes="100vw"
-              className="object-cover opacity-[0.1]"
-            />
+
           </div>
           <div className="absolute top-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full bg-[#E95A25]/6 blur-[120px]" />
           <div className="absolute bottom-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full bg-[#28151B]/5 blur-[120px]" />
@@ -658,13 +581,8 @@ export default function FacilityClient() {
 
             <div className="grid lg:grid-cols-[1fr_0.9fr] gap-10 mt-20">
               <div className="relative overflow-hidden rounded-[36px] bg-[#4C292F] p-10">
-                <Image
-                  src="/images/seveillar-72.webp"
-                  alt="Technology"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover opacity-10"
-                />
+                <MoleculeField tone="dark" density={6} />
+
                 <div className="relative z-10">
                   <h3 className="text-4xl font-bold text-white">Operational Intelligence</h3>
                   <p className="mt-6 text-white/70 text-lg leading-relaxed max-w-2xl">
@@ -673,15 +591,17 @@ export default function FacilityClient() {
                   </p>
                   <div className="grid md:grid-cols-2 gap-6 mt-12">
                     {[
-                      'SAP ERP Integration',
-                      'Inventory Visibility',
-                      'Online Monitoring',
-                      'Backup Alert Systems',
+                      { label: 'SAP ERP Integration', icon: Database },
+                      { label: 'Inventory Visibility', icon: ScanEye },
+                      { label: 'Online Monitoring', icon: Activity },
+                      { label: 'Backup Alert Systems', icon: BellRing },
                     ].map((item, index) => (
-                      <div key={index} className="rounded-[24px] border border-white/10 bg-white/5 p-6">
-                        <div className="w-3 h-3 rounded-full bg-[#E95A25] mb-5" />
-                        <p className="text-white font-medium">{item}</p>
-                      </div>
+                      <motion.div key={index} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.1 }} className="group rounded-[24px] border border-white/10 bg-white/5 p-6 transition-colors hover:border-[#E95A25]/40 hover:bg-white/10">
+                        <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#E95A25]/15 text-[#E95A25] transition-colors group-hover:bg-[#E95A25] group-hover:text-white">
+                          <item.icon size={20} strokeWidth={1.7} />
+                        </span>
+                        <p className="text-white font-medium">{item.label}</p>
+                      </motion.div>
                     ))}
                   </div>
                 </div>
@@ -689,14 +609,19 @@ export default function FacilityClient() {
 
               <div className="grid gap-8">
                 {[
-                  { title: 'Inventory Tracking', desc: 'Real-time stock visibility and supply monitoring.' },
-                  { title: 'Automated Monitoring', desc: 'Continuous environmental and operational tracking systems.' },
-                  { title: 'Integrated Logistics', desc: 'Connected workflows supporting global clinical distribution.' },
+                  { title: 'Inventory Tracking', desc: 'Real-time stock visibility and supply monitoring.', icon: Boxes },
+                  { title: 'Automated Monitoring', desc: 'Continuous environmental and operational tracking systems.', icon: Radar },
+                  { title: 'Integrated Logistics', desc: 'Connected workflows supporting global clinical distribution.', icon: Network },
                 ].map((item, index) => (
-                  <div key={index} className="relative overflow-hidden rounded-[30px] border border-[#FAD1C3]/50 bg-[#FAF7F2] p-8">
+                  <div key={index} className="group relative overflow-hidden rounded-[30px] border border-[#FAD1C3]/50 bg-[#FAF7F2] p-8 transition-all duration-500 hover:-translate-y-1 hover:bg-white hover:shadow-[0_24px_60px_rgba(233,90,37,0.1)]">
                     <div className="absolute top-0 right-0 w-24 h-24 rounded-full bg-[#E95A25]/5 blur-[50px]" />
+                    <svg viewBox="0 0 120 36" className="absolute right-6 top-8 h-9 w-28 text-[#E95A25]/50" aria-hidden="true">
+                      <path className="sv-ecg" style={{ animationDelay: `${index * 0.6}s` }} d="M0 28 L15 22 L30 25 L45 14 L60 18 L75 8 L90 12 L105 4 L120 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    </svg>
                     <div className="relative z-10">
-                      <div className="w-14 h-[3px] bg-[#E95A25] rounded-full mb-6" />
+                      <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#E95A25]/10 text-[#E95A25] transition-colors duration-300 group-hover:bg-[#E95A25] group-hover:text-white">
+                        <item.icon size={22} strokeWidth={1.6} />
+                      </span>
                       <h3 className="text-2xl font-bold text-[#28151B]">{item.title}</h3>
                       <p className="mt-4 text-[#5A3A3E] leading-relaxed">{item.desc}</p>
                     </div>
@@ -710,15 +635,13 @@ export default function FacilityClient() {
         {/* ================================================= */}
         {/* FINAL CTA SECTION - OPTIMIZED */}
         {/* ================================================= */}
-        <section className="relative overflow-hidden py-32">
-          <Image
-            src="/images/seveillar-85.webp"
-            alt="Facility CTA"
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-[#28151B]/85" />
+        <section className="relative overflow-hidden py-32 bg-[#28151B]">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_110%,rgba(233,90,37,0.3),transparent_60%)]" />
+          <MoleculeField tone="dark" />
+          <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+            <div className="sv-rotate absolute h-[700px] w-[700px] rounded-full border border-dashed border-white/10" />
+            <div className="sv-rotate-rev absolute h-[480px] w-[480px] rounded-full border border-[#E95A25]/15" />
+          </div>
 
           <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
             <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-white/10 border border-white/10 backdrop-blur-xl mb-8">

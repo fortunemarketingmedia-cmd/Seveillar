@@ -1,8 +1,10 @@
 "use client";
 
 import { createElement, useEffect, useRef, useState } from 'react';
-import { ClipboardList, Pill, PackageSearch, PackageCheck, Warehouse, MonitorCog, MapPin } from 'lucide-react';
-import Image from 'next/image';
+import { ClipboardList, Pill, PackageSearch, PackageCheck, Warehouse, MonitorCog, MapPin, Globe2, Users, Building2, Boxes, Activity } from 'lucide-react';
+import ClinicalSupplyFilm from './components/fx/ClinicalSupplyFilm';
+import MoleculeField from './components/fx/MoleculeField';
+import Counter from './components/fx/Counter';
 import Navbar from './components/navbar';
 import Footer from './components/footer';
 import { motion, AnimatePresence, Variants } from "framer-motion";
@@ -68,25 +70,21 @@ export default function HomeClient() {
     {
       title: "Global Clinical Supply Management",
       subtitle: "Supporting Clinical Trials Worldwide",
-      fallbackBg: "/images/seveillar-48.webp",
+      fallbackBg: "/images/facility-exterior.webp",
     },
     {
       title: "Precision. Compliance. Reliability.",
       subtitle: "End-to-End Clinical Supply Solutions",
-      fallbackBg: "/images/seveillar-77.webp",
-    },
-    {
-      title: "Trusted Global Clinical Trial Partner",
-      subtitle: "Efficient Distribution Across Global Regions",
-      fallbackBg: "/images/seveillar-70.webp",
+      fallbackBg: "/images/office-interior.webp",
     },
   ];
 
   const floatingStats = [
-    { number: "600+", label: "Global Studies Delivered" },
-    { number: "100+", label: "Years of Combined Experience" },
-    { number: "1,200", label: "Pallet Storage Capacity" },
-    { number: "24/7", label: "Facility Surveillance" },
+    { number: "600+", label: "Global Studies Delivered", icon: Globe2 },
+    { number: "100+", label: "Years of Combined Experience", icon: Users },
+    { number: "35,000", label: "Sq. Ft Facility", icon: Building2 },
+    { number: "1,200+", label: "Pallet Capacity", icon: Boxes },
+    { number: "24/7", label: "Facility Monitoring", icon: Activity },
   ];
 
   const services = [
@@ -144,35 +142,35 @@ export default function HomeClient() {
       title: "Supply Strategy",
       short: "Plan clinical supplies for global study requirements.",
       full: "Our team develops a clinical supplies management strategy, including supply chain consultation and innovative blinding design.",
-      image: "/images/seveillar-70.webp",
+
     },
     {
       year: "02",
       title: "Comparator Sourcing",
       short: "Source comparators through approved global wholesalers.",
       full: "Global sourcing includes cold chain management, traceability, and supply chain documentation for clinical studies.",
-      image: "/images/seveillar-67.webp",
+
     },
     {
       year: "03",
       title: "Packaging & Labeling",
       short: "Prepare protocol-specific blinded packs and labels.",
       full: "Our packaging suites support non-potent oral solid dosage forms, blinded packs, and clinical supplies label design.",
-      image: "/images/seveillar-84.webp",
+
     },
     {
       year: "04",
       title: "Storage & Distribution",
       short: "Manage temperature-controlled storage and global logistics.",
       full: "Our storage ranges include 15°C to 25°C, 2°C to 8°C, -15°C to -25°C, and -80°C, supported by global depots.",
-      image: "/images/seveillar-78.webp",
+
     },
     {
       year: "05",
       title: "IRT Support",
       short: "Coordinate randomization and supply through an IRT platform.",
       full: "The customized IRT platform supports global clinical studies with 21 CFR Part 11 compliance and multilingual 24/7 call support.",
-      image: "/images/seveillar-74.webp",
+
     },
   ];
 
@@ -218,7 +216,7 @@ export default function HomeClient() {
     <>
       <Navbar />
       <main className="overflow-x-clip bg-white">
-        
+
         {/* Hero Section - WITH CINEMATIC ANIMATIONS */}
         {/* Banner (Hero) Background: #FFF5F0 (pale orange tint) per specification */}
         <div ref={heroRef} className="relative min-h-screen w-full overflow-hidden pb-32 md:pb-40 bg-[#FFF5F0]">
@@ -229,9 +227,14 @@ export default function HomeClient() {
                 currentSlide === index ? 'opacity-100' : 'opacity-0'
               }`}
             >
-              <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${slide.fallbackBg})` }} />
-              <div className="absolute inset-0 bg-gradient-to-br from-black/70 via-black/50 to-[#E95A25]/30"></div>
-              
+              <div
+                key={currentSlide === index ? `kb-${index}-on` : `kb-${index}`}
+                className={`absolute inset-0 bg-cover bg-center ${currentSlide === index ? 'sv-kenburns' : ''}`}
+                style={{ backgroundImage: `url(${slide.fallbackBg})` }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#1C0F13]/85 via-[#28151B]/55 to-[#28151B]/10"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#28151B]/70 via-transparent to-transparent"></div>
+
               <div className="relative z-10 flex h-full items-center justify-between px-6 md:px-20 max-w-7xl mx-auto">
                 {/* Hero content with animation */}
                 <motion.div
@@ -241,7 +244,7 @@ export default function HomeClient() {
                   variants={fadeInUp}
                   className="text-white max-w-2xl"
                 >
-                  <motion.div 
+                  <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: 0.2 }}
@@ -249,7 +252,7 @@ export default function HomeClient() {
                   >
                     Seveillar Clinical Supplies
                   </motion.div>
-                  <motion.h1 
+                  <motion.h1
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.3 }}
@@ -257,7 +260,7 @@ export default function HomeClient() {
                   >
                     {slide.title}
                   </motion.h1>
-                  <motion.p 
+                  <motion.p
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.5 }}
@@ -265,7 +268,7 @@ export default function HomeClient() {
                   >
                     {slide.subtitle}
                   </motion.p>
-                  <motion.div 
+                  <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.7 }}
@@ -280,13 +283,18 @@ export default function HomeClient() {
                     </Link>
                   </motion.div>
                 </motion.div>
-                
+
               </div>
             </div>
           ))}
-          
+
+          {/* molecular overlay, faded so the building stays the hero */}
+          <div className="pointer-events-none absolute inset-0 z-[5] [mask-image:linear-gradient(to_right,black,transparent_70%)]">
+            <MoleculeField tone="dark" density={12} />
+          </div>
+
           {/* Hero Banner Navigation Buttons */}
-          <div className="absolute inset-y-0 left-4 flex items-center z-20">
+          <div className="absolute inset-y-0 left-4 hidden md:flex items-center z-20">
             <button
               onClick={prevSlide}
               className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white hover:bg-white hover:text-black transition-all duration-300 flex items-center justify-center text-2xl"
@@ -295,7 +303,7 @@ export default function HomeClient() {
             </button>
           </div>
 
-          <div className="absolute inset-y-0 right-4 flex items-center z-20">
+          <div className="absolute inset-y-0 right-4 hidden md:flex items-center z-20">
             <button
               onClick={nextSlide}
               className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white hover:bg-white hover:text-black transition-all duration-300 flex items-center justify-center text-2xl"
@@ -303,7 +311,7 @@ export default function HomeClient() {
               →
             </button>
           </div>
-          
+
           <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex gap-3 z-20">
             {slides.map((_, index) => (
               <button
@@ -321,7 +329,7 @@ export default function HomeClient() {
         </div>
 
         {/* Floating Overlap Cards - WITH VIEWPORT ANIMATION */}
-        <motion.section 
+        <motion.section
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
@@ -329,16 +337,21 @@ export default function HomeClient() {
           className="relative z-40 px-6 md:px-20 -mt-10 md:-mt-16 bg-transparent"
         >
           <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 md:gap-6">
               {floatingStats.map((item, index) => (
                 <motion.div
                   key={index}
                   variants={fadeInUp}
-                  className="group bg-white/95 backdrop-blur-xl border border-white/40 rounded-3xl p-6 md:p-8 shadow-[0_10px_40px_rgba(0,0,0,0.08)] hover:shadow-[0_20px_60px_rgba(233,90,37,0.15)] transition-all duration-500"
+                  className="group relative overflow-hidden bg-white/95 backdrop-blur-xl border border-white/40 rounded-3xl p-6 md:p-7 shadow-[0_10px_40px_rgba(0,0,0,0.08)] hover:shadow-[0_20px_60px_rgba(233,90,37,0.15)] hover:-translate-y-1 transition-all duration-500"
                 >
-                  <div className="w-12 h-1 rounded-full bg-gradient-to-r from-[#E95A25] to-[#FAD1C3] mb-5" />
+                  <div className="flex items-center justify-between mb-5">
+                    <div className="w-12 h-1 rounded-full bg-gradient-to-r from-[#E95A25] to-[#FAD1C3]" />
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E95A25]/10 text-[#E95A25] transition-colors duration-300 group-hover:bg-[#E95A25] group-hover:text-white">
+                      {createElement(item.icon, { size: 18, strokeWidth: 1.8 })}
+                    </span>
+                  </div>
                   <h3 className="text-3xl md:text-4xl font-bold text-[#28151B] tracking-tight">
-                    {item.number}
+                    <Counter value={item.number} />
                   </h3>
                   <p className="mt-2 text-sm md:text-base text-[#5A3A3E] font-medium">
                     {item.label}
@@ -353,7 +366,7 @@ export default function HomeClient() {
         {/* About/Overview Background: #FFFFFF per specification */}
         <section className="relative bg-white pt-16 md:pt-20 pb-24">
           <div className="max-w-7xl mx-auto px-6 md:px-16 lg:px-20">
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
@@ -370,7 +383,7 @@ export default function HomeClient() {
             </motion.div>
 
             {/* Editorial Text Block */}
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
@@ -401,9 +414,8 @@ export default function HomeClient() {
               </div>
 
               <div className="space-y-10">
-                {/* Light brown tint background for visual break */}
-                <Image src="/images/seveillar-50.webp" alt="Seveillar clinical packaging team at work" width={900} height={600} className="w-full rounded-[28px] object-cover shadow-sm" />
-                
+                <ClinicalSupplyFilm />
+
                 <div className="flex flex-wrap gap-3 pt-4 border-t border-[#FAD1C3]/30">
                   {certifications.map((cert, i) => (
                     <span key={i} className="text-xs font-medium text-[#5A3A3E] bg-[#FAF7F2] px-3 py-1.5 rounded-full tracking-wide">
@@ -419,8 +431,8 @@ export default function HomeClient() {
         {/* ========== SERVICES SECTION - WITH STAGGER ANIMATIONS ========== */}
         <section className="py-24 md:py-32 bg-[#F8F2EF]">
           <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
-            
-            <motion.div 
+
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
@@ -437,13 +449,13 @@ export default function HomeClient() {
                 <span className="text-[#E95A25]">Supply Solutions</span>
               </h2>
               <p className="text-[#5A3A3E] max-w-2xl mx-auto text-lg font-light leading-relaxed">
-                End-to-end clinical trial supply management for pharmaceutical, 
+                End-to-end clinical trial supply management for pharmaceutical,
                 biotechnology, and CRO organizations worldwide.
               </p>
               <div className="w-12 h-0.5 bg-[#E95A25]/40 mx-auto mt-8"></div>
             </motion.div>
 
-            <motion.div 
+            <motion.div
               variants={staggerContainer}
               initial="hidden"
               whileInView="visible"
@@ -469,7 +481,7 @@ export default function HomeClient() {
                       ))}
                     </div>
                     <Link href={service.href} className="inline-flex items-center gap-2 text-sm font-medium text-[#E95A25] hover:text-[#4C292F] transition-colors group/btn">
-                      Learn More 
+                      Learn More
                       <svg className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                       </svg>
@@ -479,7 +491,7 @@ export default function HomeClient() {
               ))}
             </motion.div>
 
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
@@ -710,7 +722,6 @@ export default function HomeClient() {
 
           <div className="grid grid-cols-2 gap-4 flex-1">
             {[
-              "12,000 Sq.Ft warehouse",
               "GDP & GWP compliant",
               "Restricted access control",
               "21 CFR Part 11 Compliant"
@@ -803,7 +814,7 @@ export default function HomeClient() {
           <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#28151B]/5 blur-3xl rounded-full" />
 
           <div className="max-w-full mx-auto px-4 md:px-8 lg:px-12 relative z-10">
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
@@ -827,7 +838,7 @@ export default function HomeClient() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 1.8, ease: "easeOut" }}
               />
-              
+
               {/* Timeline Navigation Arrows */}
               <button
                 onClick={scrollTimelineLeft}
@@ -836,7 +847,7 @@ export default function HomeClient() {
                 <span className="text-2xl">←</span>
               </button>
 
-              <div 
+              <div
                 ref={timelineRef}
                 className="flex overflow-x-auto scroll-smooth gap-6 px-16 pb-12 pt-4 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
                 style={{ WebkitOverflowScrolling: 'touch' }}
@@ -877,26 +888,7 @@ export default function HomeClient() {
                             : "bg-white/80 border-[#FAD1C3] shadow-sm"
                         }`}
                       >
-                        <div className="relative h-52 overflow-hidden">
-                          <Image
-                            src={item.image}
-                            alt={item.title}
-                            width={380}
-                            height={208}
-                            className={`w-full h-full object-cover transition-transform duration-700 ${
-                              activeTimeline === index ? "scale-105" : "scale-100"
-                            }`}
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                          <div className="absolute bottom-5 left-5">
-                            <span className="text-[#E95A25] text-xs tracking-[0.2em] uppercase font-semibold">
-                              {item.year}
-                            </span>
-                            <h3 className="text-white text-xl font-bold mt-1">
-                              {item.title}
-                            </h3>
-                          </div>
-                        </div>
+                        <div className="border-b border-[#FAD1C3] bg-[#28151B] p-6"><span className="text-[#E95A25] text-xs tracking-[0.2em] uppercase font-semibold">{item.year}</span><h3 className="text-white text-xl font-bold mt-1">{item.title}</h3></div>
 
                         <div className="p-6 relative">
                           <div className="min-h-[72px]">
