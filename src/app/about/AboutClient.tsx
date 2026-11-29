@@ -1,6 +1,11 @@
 "use client";
 
-import Image from "next/image";
+import SupplyOrbit from "../components/fx/SupplyOrbit";
+import PageHero from "../components/fx/PageHero";
+import JourneyTimeline from "../components/fx/JourneyTimeline";
+import DnaHelix from "../components/fx/DnaHelix";
+import MoleculeField from "../components/fx/MoleculeField";
+import GlobeNetwork from "../components/fx/GlobeNetwork";
 import {
   ArrowRight,
   Globe,
@@ -80,57 +85,25 @@ export default function AboutClient() {
       <Navbar />
 
       <main className="bg-white overflow-x-clip">
-        
-        {/* ================= HERO SECTION ================= */}
-        {/* Banner (Hero) Background: #FFF5F0 (pale orange tint) per specification */}
-        <section className="relative h-[45vh] md:h-[72vh] flex items-center justify-center overflow-hidden bg-[#FFF5F0]">
-          
-          {/* Background - OPTIMIZED: removed expensive scale animation */}
-          <motion.div
-            className="absolute inset-0 bg-cover bg-center"
-            style={{
-              backgroundImage:
-                "url('/images/seveillar-70.webp')",
-            }}
-            initial={{ opacity: 0.8 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.5, ease: [0.25, 0.25, 0, 1] }}
-          />
-          <div className="absolute inset-0 bg-[#28151B]/70" />
 
-          {/* Content */}
-          <motion.div 
-            className="relative z-10 text-center px-6"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-          >
-            <motion.p 
-              className="uppercase tracking-[0.3em] text-[#E95A25] text-sm mb-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-            >
-              About Seveillar
-            </motion.p>
-
-            <h1 className="text-4xl md:text-6xl font-bold text-white">
-              Global Clinical Supply Solutions
-            </h1>
-
-            <p className="mt-6 max-w-3xl mx-auto text-white text-base md:text-lg leading-relaxed drop-shadow-md">
-              Delivering reliable, compliant, and innovative clinical trial
-              supply management solutions for pharmaceutical, biotechnology, and CRO
-              organizations worldwide.
-            </p>
-          </motion.div>
-        </section>
+        {/* ================= HERO SECTION (photo-free, animated) ================= */}
+        <PageHero
+          crumb="About Us"
+          eyebrow="About Seveillar"
+          title={<>Global Clinical <span className="text-[#E95A25]">Supply Solutions</span></>}
+          subtitle="Delivering reliable, compliant, and innovative clinical trial supply management solutions for pharmaceutical, biotechnology, and CRO organizations worldwide."
+          aside={
+            <div className="relative mx-auto hidden h-[440px] w-full max-w-[420px] lg:block">
+              <DnaHelix orientation="vertical" pairs={20} />
+            </div>
+          }
+        />
 
         {/* ================= ABOUT SECTION ================= */}
         {/* About/Overview Background: #FFFFFF per specification */}
         <section className="py-20 px-6 md:px-14 bg-white">
           <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
-            
+
             {/* Left */}
             <motion.div
               variants={fadeInLeft}
@@ -185,22 +158,14 @@ export default function AboutClient() {
             </motion.div>
 
             {/* Right - OPTIMIZED: reduced hover scale */}
-            <motion.div 
+            <motion.div
               className="relative"
               variants={fadeInRight}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
             >
-              <div className="relative h-[500px] rounded-[2rem] overflow-hidden shadow-xl">
-                <Image
-                  src="/images/seveillar-48.webp"
-                  alt="About Seveillar"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
+              <SupplyOrbit />
             </motion.div>
           </div>
 
@@ -217,13 +182,13 @@ export default function AboutClient() {
 
             {/* Main Card */}
             <div className="relative overflow-hidden rounded-[36px] border border-[#FAD1C3]/40 bg-white/80 backdrop-blur-xl shadow-[0_20px_80px_rgba(233,90,37,0.08)]">
-              
+
               {/* Decorative Elements */}
               <div className="absolute top-0 right-0 w-72 h-72 bg-[#E95A25]/5 rounded-full blur-3xl"></div>
               <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#28151B]/5 rounded-full blur-3xl"></div>
 
               <div className="relative grid lg:grid-cols-2 gap-12 items-center p-8 md:p-14 lg:p-20">
-                
+
                 {/* LEFT SIDE */}
                 <div>
                   <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#E95A25]/20 bg-[#FFF6F2]">
@@ -242,7 +207,7 @@ export default function AboutClient() {
 
                   <p className="mt-6 text-lg leading-relaxed text-[#5A3A3E]">
                     The identity of <span className="font-semibold text-[#28151B]">Seveillar</span>{" "}
-                    is rooted in purpose, compassion, and innovation. The name reflects our mission 
+                    is rooted in purpose, compassion, and innovation. The name reflects our mission
                     of supporting people through healthcare advancement and clinical research excellence.
                   </p>
 
@@ -277,7 +242,7 @@ export default function AboutClient() {
                 {/* RIGHT SIDE */}
                 <div className="relative">
                   <div className="relative rounded-[32px] bg-gradient-to-br from-[#28151B] to-[#3D2026] p-10 md:p-14 overflow-hidden shadow-2xl">
-                    
+
                     {/* Decorative Circle */}
                     <div className="absolute -top-20 -right-20 w-56 h-56 rounded-full border border-white/10"></div>
                     <div className="absolute bottom-0 left-0 w-40 h-40 bg-[#E95A25]/10 rounded-full blur-2xl"></div>
@@ -301,7 +266,7 @@ export default function AboutClient() {
                       <div className="mt-10 space-y-6">
                         <div className="border-l-2 border-[#E95A25] pl-5">
                           <p className="text-[#F8E7E1] leading-relaxed">
-                            “A purpose-driven organization focused on enabling life-improving therapies 
+                            “A purpose-driven organization focused on enabling life-improving therapies
                             and advancing healthcare innovation through research excellence.”
                           </p>
                         </div>
@@ -338,8 +303,8 @@ export default function AboutClient() {
         {/* Capabilities Background: #F8F2EF (light brown tint) per specification */}
         <section className="py-20 px-6 md:px-14 bg-[#F8F2EF]">
           <div className="max-w-7xl mx-auto">
-            
-            <motion.div 
+
+            <motion.div
               className="text-center max-w-3xl mx-auto"
               variants={fadeInUp}
               initial="hidden"
@@ -363,7 +328,7 @@ export default function AboutClient() {
 
             <div className="grid md:grid-cols-3 gap-8 mt-16">
               {/* Card 1 - OPTIMIZED: removed rotation animation */}
-              <motion.div 
+              <motion.div
                 variants={cardVariants}
                 initial="hidden"
                 whileInView="visible"
@@ -386,7 +351,7 @@ export default function AboutClient() {
               </motion.div>
 
               {/* Card 2 */}
-              <motion.div 
+              <motion.div
                 variants={cardVariants}
                 initial="hidden"
                 whileInView="visible"
@@ -409,7 +374,7 @@ export default function AboutClient() {
               </motion.div>
 
               {/* Card 3 */}
-              <motion.div 
+              <motion.div
                 variants={cardVariants}
                 initial="hidden"
                 whileInView="visible"
@@ -434,20 +399,15 @@ export default function AboutClient() {
           </div>
         </section>
 
+
+        {/* ================= JOURNEY (client-provided milestones) ================= */}
+        <JourneyTimeline />
+
         {/* ================= GLOBAL NETWORK ================= */}
-        <section className="py-20 px-6 md:px-14 bg-white">
-          <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
-            
-            {/* Image - OPTIMIZED: removed hover scale */}
-            <div className="relative h-[500px] rounded-[2rem] overflow-hidden shadow-xl">
-              <Image
-                src="/images/seveillar-73.webp"
-                alt="Global Network"
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
+        <section className="relative overflow-hidden py-24 px-6 md:px-14 bg-[#28151B]">
+          <MoleculeField tone="dark" density={10} />
+          <div className="absolute -right-32 top-0 h-[420px] w-[420px] rounded-full bg-[#E95A25]/15 blur-[120px]" />
+          <div className="relative z-10 max-w-7xl mx-auto grid lg:grid-cols-[1.1fr_0.9fr] gap-16 items-center">
 
             {/* Content */}
             <motion.div
@@ -460,28 +420,32 @@ export default function AboutClient() {
                 Our Global Network
               </p>
 
-              <h2 className="mt-4 text-4xl font-bold text-[#28151B] leading-tight">
-                Reliable Global Clinical Supply Operations
+              <h2 className="mt-4 text-4xl md:text-5xl font-bold text-white leading-tight">
+                Global Clinical Supply Operations
               </h2>
 
-              <p className="mt-6 text-[#5A3A3E] leading-relaxed text-lg">
+              <p className="mt-6 text-white/70 leading-relaxed text-lg">
                 Seveillar has established a strong and reliable global network
                 to support the complex requirements of clinical trial supply
                 management across multiple regions.
               </p>
 
-              <p className="mt-6 text-[#5A3A3E] leading-relaxed text-lg">
+              <p className="mt-6 text-white/70 leading-relaxed text-lg">
                 Through strategic partnerships with qualified vendors,
                 logistics providers, and industry specialists, we ensure
                 efficient sourcing, storage, and distribution of clinical
                 supplies for global clinical studies.
               </p>
 
-              <p className="mt-6 text-[#5A3A3E] leading-relaxed text-lg">
+              <p className="mt-6 text-white/70 leading-relaxed text-lg">
                 Our network supports regulatory compliance, supply chain
                 integrity, and timely project execution throughout the clinical
                 trial lifecycle.
               </p>
+            </motion.div>
+
+            <motion.div variants={fadeInLeft} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
+              <GlobeNetwork tone="dark" />
             </motion.div>
           </div>
         </section>

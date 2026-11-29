@@ -2,20 +2,23 @@
 
 import { motion, AnimatePresence, Variants } from 'framer-motion';
 import { useState } from 'react';
-import Image from 'next/image';
+import Link from 'next/link';
+import PageHero from "../components/fx/PageHero";
+import MoleculeField from "../components/fx/MoleculeField";
+import DnaHelix from "../components/fx/DnaHelix";
 import Navbar from '../components/navbar';
 import Footer from '../components/footer';
 import ScrollProgress from "../components/ScrollProgress";
-import { Check, ShieldCheck } from "lucide-react";
+import { Check, ShieldCheck, ClipboardList, Pill, PackageSearch, PackageCheck, Warehouse, MonitorCog, BadgeCheck, Snowflake, FileCheck2, ScrollText, Globe2, type LucideIcon } from "lucide-react";
 
 const services = [
   {
     id: 'consultancy',
+    icon: ClipboardList as LucideIcon,
     title: 'Clinical Supplies Consultancy & Project Management',
     description:
       'Strategic planning and end-to-end clinical supply execution for global trials.',
-    image:
-      '/images/seveillar-51.webp',
+
     details:
       'We develop clinical supplies management strategies for global studies, provide supply chain consultation, and design innovative blinding techniques.',
     points: [
@@ -27,11 +30,11 @@ const services = [
   },
   {
     id: 'manufacturing',
+    icon: Pill as LucideIcon,
     title: 'Clinical Supplies Manufacturing',
     description:
       'cGMP manufacturing support for placebo and active dosage forms.',
-    image:
-      '/images/seveillar-53.webp',
+
     details:
       'Clinical supplies manufacturing includes placebo and active dosage forms, over encapsulation, and strategic partnerships with third-party cGMP contract manufacturers.',
     points: [
@@ -43,11 +46,11 @@ const services = [
   },
   {
     id: 'sourcing',
+    icon: PackageSearch as LucideIcon,
     title: 'Comparator & Ancillary Supplies Sourcing',
     description:
       'Global comparator sourcing with regulatory and cold-chain compliance.',
-    image:
-      '/images/seveillar-67.webp',
+
     details:
       'We source comparator and ancillary supplies globally through approved wholesalers, with cold chain management, traceability, and supply chain documentation.',
     points: [
@@ -59,11 +62,11 @@ const services = [
   },
   {
     id: 'packaging',
+    icon: PackageCheck as LucideIcon,
     title: 'Blinding, Packaging & Labelling',
     description:
       'Protocol-specific packaging and multilingual labeling solutions.',
-    image:
-      '/images/seveillar-54.webp',
+
     details:
       'Our teams provide primary packaging for non-potent oral solid dosage forms, protocol-specific blinded packs, and clinical supplies label design and generation.',
     points: [
@@ -75,11 +78,11 @@ const services = [
   },
   {
     id: 'logistics',
+    icon: Warehouse as LucideIcon,
     title: 'Storage, Distribution & Global Logistics',
     description:
       'Temperature-controlled storage and international clinical logistics.',
-    image:
-      '/images/seveillar-84.webp',
+
     details:
       'Clinical supplies are stored and distributed at 15°C to 25°C, 2°C to 8°C, -15°C to -25°C, and -80°C through a global depot network and GDP-aligned processes.',
     points: [
@@ -91,11 +94,11 @@ const services = [
   },
   {
     id: 'irt',
+    icon: MonitorCog as LucideIcon,
     title: 'IVRS / IWRS (IRT) Services',
     description:
       'Advanced IRT systems for randomization and supply management.',
-    image:
-      '/images/seveillar-74.webp',
+
     details:
       'Our customized IRT platform supports global studies with a user-friendly, 21 CFR Part 11 compliant system, multilingual service, and 24/7 call support.',
     points: [
@@ -136,7 +139,7 @@ const fadeInRight: Variants = {
 };
 
 export default function ServicesClient() {
-  const [selectedService, setSelectedService] = useState<any>(null);
+  const [selectedService, setSelectedService] = useState<(typeof services)[number] | null>(null);
 
   return (
     <>
@@ -146,72 +149,29 @@ export default function ServicesClient() {
         {/* ================================================= */}
 {/* PREMIUM INTERNAL HERO SECTION */}
 {/* ================================================= */}
-<section className="relative overflow-hidden min-h-[72vh] flex items-center pt-28 pb-14">
-
-  {/* ORIGINAL BACKGROUND IMAGE */}
-  <div className="absolute inset-0">
-    <Image
-      src="/images/seveillar-48.webp"
-      alt="Clinical Background"
-      fill
-      sizes="100vw"
-      className="object-cover"
-      priority
-    />
-  </div>
-
-  {/* CONTENT */}
-  <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-16 lg:px-20 w-full">
-    <div className="grid lg:grid-cols-[1fr_0.65fr] gap-16 items-center">
-
-      {/* LEFT CONTENT */}
-      <div className="pt-10">
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9 }}
-          className="text-3xl md:text-4xl lg:text-[4rem] font-bold leading-[0.92] tracking-[-0.05em] text-white"
+<PageHero
+  crumb="Our Services"
+  eyebrow="Clinical Supply Services"
+  title={<>Integrated Clinical Trial <span className="text-[#E95A25]">Supply Services</span></>}
+  subtitle="Seveillar Clinical Supplies Services Pvt. Ltd. delivers integrated clinical supply management solutions supporting pharmaceutical, biotechnology, and CRO organizations globally."
+  aside={
+    <div className="hidden grid-cols-3 gap-4 lg:grid">
+      {services.map((service, i) => (
+        <a
+          key={service.id}
+          href={`#${service.id}`}
+          className="sv-float group flex aspect-square flex-col items-center justify-center gap-3 rounded-3xl border border-white/10 bg-white/[0.06] p-4 text-center backdrop-blur-md transition-colors hover:border-[#E95A25]/60 hover:bg-[#E95A25]/15"
+          style={{ animationDelay: `${i * 0.7}s`, animationDuration: `${9 + i}s` }}
         >
-          Integrated Clinical Trial
-          <span className="block text-[#E95A25] mt-1">
-            Supply Services
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E95A25] text-white shadow-[0_10px_30px_rgba(233,90,37,0.4)]">
+            <service.icon size={22} strokeWidth={1.7} />
           </span>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.1 }}
-          className="mt-8 text-lg md:text-[21px] text-white leading-relaxed font-light max-w-2xl"
-        >
-          Seveillar Clinical Supplies Services Pvt. Ltd.
-          delivers integrated clinical supply management
-          solutions supporting pharmaceutical,
-          biotechnology, and CRO organizations globally.
-        </motion.p>
-      </div>
-
-      {/* RIGHT IMAGE */}
-      <motion.div
-        initial={{ opacity: 0, x: 40 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 1 }}
-        className="flex justify-center lg:justify-end"
-      >
-        <div className="relative w-[220px] md:w-[280px] aspect-[9/13] rounded-[34px] overflow-hidden border border-white/20 shadow-[0_30px_80px_rgba(0,0,0,0.25)]">
-          <Image
-            src="/images/seveillar-56.webp"
-            alt="Clinical Research"
-            fill
-            sizes="(max-width: 768px) 50vw, 280px"
-            className="object-cover"
-          />
-        </div>
-      </motion.div>
-
+          <span className="text-[11px] font-semibold leading-tight text-white/80">{service.title.split(' & ')[0].replace('Clinical Supplies ', '')}</span>
+        </a>
+      ))}
     </div>
-  </div>
-</section>
+  }
+/>
 
         {/* ================================================= */}
         {/* SERVICES OVERVIEW SECTION - OPTIMIZED */}
@@ -326,31 +286,18 @@ export default function ServicesClient() {
                   role="button"
                   tabIndex={0}
                   aria-label={`Learn more about ${service.title}`}
-                  className="group relative overflow-hidden rounded-[28px] bg-[#28151B] h-[620px] cursor-pointer"
+                  className="group relative overflow-hidden rounded-[28px] bg-[#28151B] min-h-[360px] cursor-pointer"
                 >
-                  {/* IMAGE - OPTIMIZED: reduced scale on hover */}
-                  <div className="absolute inset-0 overflow-hidden">
-                    <Image
-                      src={service.image}
-                      alt={service.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  </div>
-
-                  {/* OVERLAY */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#28151B] via-[#28151B]/70 to-transparent" />
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-t from-[#E95A25]/20 to-transparent" />
+                  <div className="absolute inset-0 supply-grid opacity-20" />
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-t from-[#E95A25]/25 to-transparent" />
+                  <service.icon aria-hidden="true" strokeWidth={0.8} className="absolute -right-8 -top-8 h-52 w-52 text-white/[0.05] transition-all duration-700 group-hover:rotate-12 group-hover:text-[#E95A25]/15" />
+                  <span className="absolute right-8 top-9 font-mono text-xs tracking-[0.2em] text-white/30">0{index + 1}</span>
 
                   {/* CONTENT */}
-                  <div className="relative z-10 flex flex-col justify-end h-full p-8">
-                    <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/10 rounded-full px-4 py-2 w-fit mb-6">
-                      <div className="w-2 h-2 rounded-full bg-[#E95A25]" />
-                      <span className="text-white uppercase tracking-[0.2em] text-[10px]">
-                        Clinical Services
-                      </span>
-                    </div>
+                  <div className="relative z-10 flex flex-col justify-end min-h-[360px] p-8">
+                    <span className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E95A25] text-white shadow-[0_15px_40px_rgba(233,90,37,0.35)] transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-105">
+                      <service.icon size={26} strokeWidth={1.6} />
+                    </span>
                     <h3 className="text-3xl font-bold text-white leading-tight">
                       {service.title}
                     </h3>
@@ -371,102 +318,8 @@ export default function ServicesClient() {
         </section>
 
         {/* ================================================= */}
-        {/* IMPROVED OPERATIONAL WORKFLOW SECTION - OPTIMIZED */}
         {/* ================================================= */}
-        {/* Using brand colors: dark brown background with orange accents */}
-        <section className="relative py-22 md:py-24 overflow-hidden bg-[#2815B]">
-          <div className="absolute inset-0">
-            <Image
-              src="/images/seveillar-70.webp"
-              alt="Clinical Workflow"
-              fill
-              sizes="100vw"
-              className="object-cover opacity-[0.05]"
-            />
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-b from-[#28151B] via-[#4C292F] to-[#4C292F]" />
-          <div className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full bg-[#E95A25]/8 blur-[100px]" />
 
-          <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-16 lg:px-20">
-            <div className="text-center max-w-4xl mx-auto">
-              <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-white/8 backdrop-blur-xl border border-white/10 mb-7">
-                <div className="w-2 h-2 rounded-full bg-[#E95A25]" />
-                <span className="text-white uppercase tracking-[0.22em] text-[11px] font-medium">
-                  OPERATIONAL WORKFLOW
-                </span>
-              </div>
-              <h2 className="text-4xl md:text-5xl lg:text-[4.5rem] font-bold leading-[0.95] tracking-[-0.04em] text-white">
-                Clinical Supply
-                <span className="block text-[#E95A25]">
-                  Execution Process
-                </span>
-              </h2>
-              <p className="mt-7 text-lg md:text-xl text-white/68 leading-relaxed font-light">
-                A streamlined operational workflow designed to support
-                global clinical trial supply management with precision,
-                compliance, visibility, and end-to-end coordination.
-              </p>
-            </div>
-
-            <div className="mt-20 relative">
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-7">
-                {[
-                  { number: '01', title: 'Planning', text: 'Clinical forecasting, protocol evaluation, and operational planning.' },
-                  { number: '02', title: 'Sourcing', text: 'Comparator procurement and global vendor coordination.' },
-                  { number: '03', title: 'Packaging', text: 'Clinical labeling, storage, and inventory management.' },
-                  { number: '04', title: 'Distribution', text: 'Global logistics, tracking, and trial support operations.' },
-                ].map((item, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.08 }}
-                    className="group relative"
-                  >
-                    <div className="relative h-full rounded-[28px] bg-white/6 backdrop-blur-xl border border-white/10 p-7 hover:border-[#E95A25]/30 transition-all duration-500 hover:-translate-y-2 overflow-hidden">
-                      <div className="flex items-center justify-between">
-                        <div className="w-14 h-14 rounded-2xl bg-[#E95A25] flex items-center justify-center shadow-[0_12px_35px_rgba(233,90,37,0.3)]">
-                          <span className="text-white font-bold">{item.number}</span>
-                        </div>
-                        <div className="hidden xl:flex w-3.5 h-3.5 rounded-full bg-[#E95A25]" />
-                      </div>
-                      <div className="mt-8">
-                        <h3 className="text-2xl font-bold text-white">{item.title}</h3>
-                        <p className="mt-4 text-white/62 leading-relaxed font-light text-[15px]">{item.text}</p>
-                      </div>
-                      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-[#E95A25]/10 to-transparent" />
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-6 mt-16">
-              {[
-                'Global Clinical Coordination',
-                'GDP & GMP Compliance',
-                'Real-Time Operational Visibility',
-              ].map((item, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.08 }}
-                  className="rounded-2xl bg-white/5 border border-white/10 px-6 py-5"
-                >
-                  <div className="flex items-center gap-4">
-                    <div className="w-3 h-3 rounded-full bg-[#E95A25]" />
-                    <p className="text-white font-medium">{item}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ================================================= */}
         {/* COMPLIANCE SECTION - OPTIMIZED */}
         {/* ================================================= */}
         {/* Services Offered Background: #FFF8F5 (very pale orange) per specification */}
@@ -492,12 +345,12 @@ export default function ServicesClient() {
 
             <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8 mt-20">
               {[
-                { title: 'USFDA Aligned Operations', text: 'Operational systems aligned with global pharmaceutical regulatory expectations.' },
-                { title: 'GDP & GMP Compliance', text: 'Clinical storage, handling, packaging, and distribution under global standards.' },
-                { title: 'Cold Chain Validation', text: 'Validated temperature-controlled logistics supporting critical clinical products.' },
-                { title: 'Quality Management Systems', text: 'Traceability, audit readiness, documentation control, and operational quality assurance.' },
-                { title: '21 CFR Part 11', text: 'Technology and documentation systems aligned with electronic compliance standards.' },
-                { title: 'Global Regulatory Support', text: 'Regional documentation, import/export support, and protocol-specific compliance.' },
+                { icon: BadgeCheck, title: 'USFDA Aligned Operations', text: 'Operational systems aligned with global pharmaceutical regulatory expectations.' },
+                { icon: ShieldCheck, title: 'GDP & GMP Compliance', text: 'Clinical storage, handling, packaging, and distribution under global standards.' },
+                { icon: Snowflake, title: 'Cold Chain Validation', text: 'Validated temperature-controlled logistics supporting critical clinical products.' },
+                { icon: FileCheck2, title: 'Quality Management Systems', text: 'Traceability, audit readiness, documentation control, and operational quality assurance.' },
+                { icon: ScrollText, title: '21 CFR Part 11', text: 'Technology and documentation systems aligned with electronic compliance standards.' },
+                { icon: Globe2, title: 'Global Regulatory Support', text: 'Regional documentation, import/export support, and protocol-specific compliance.' },
               ].map((item, index) => (
                 <motion.div
                   key={index}
@@ -505,10 +358,10 @@ export default function ServicesClient() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.08 }}
-                  className="bg-white rounded-[32px] p-8 border border-[#FAD1C3]/40 shadow-lg hover:-translate-y-2 transition-all duration-500"
+                  className="group bg-white rounded-[32px] p-8 border border-[#FAD1C3]/40 shadow-lg hover:-translate-y-2 hover:border-[#E95A25]/40 transition-all duration-500"
                 >
-                  <div className="w-16 h-16 rounded-2xl bg-[#E95A25]/10 flex items-center justify-center mb-8">
-                    <ShieldCheck className="w-8 h-8 text-[#E95A25]" aria-hidden="true" />
+                  <div className="w-16 h-16 rounded-2xl bg-[#E95A25]/10 flex items-center justify-center mb-8 transition-colors duration-300 group-hover:bg-[#E95A25]">
+                    <item.icon className="w-8 h-8 text-[#E95A25] transition-colors duration-300 group-hover:text-white" aria-hidden="true" strokeWidth={1.6} />
                   </div>
                   <h3 className="text-2xl font-bold text-[#28151B] leading-tight">{item.title}</h3>
                   <p className="mt-5 text-[#5A3A3E] leading-relaxed text-[15px]">{item.text}</p>
@@ -522,16 +375,12 @@ export default function ServicesClient() {
         {/* CTA SECTION - OPTIMIZED */}
         {/* ================================================= */}
         <section className="relative py-32 overflow-hidden">
-          <div className="absolute inset-0">
-            <Image
-              src="/images/seveillar-87.webp"
-              alt=""
-              fill
-              sizes="100vw"
-              className="object-cover"
-            />
+          <div className="absolute inset-0 bg-[#28151B]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(233,90,37,0.25),transparent_60%)]" />
+          <MoleculeField tone="dark" />
+          <div className="absolute inset-x-0 bottom-0 h-40 opacity-60">
+            <DnaHelix orientation="horizontal" pairs={40} speed={0.7} />
           </div>
-          <div className="absolute inset-0 bg-[#28151B]/85" />
 
           <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-14 text-center">
             <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-white/10 bg-white/10 backdrop-blur-md mb-8">
@@ -551,6 +400,14 @@ export default function ServicesClient() {
               for compliant, scalable, and globally integrated
               clinical trial supply solutions.
             </p>
+            <div className="mt-12 flex flex-wrap justify-center gap-5">
+              <Link href="/contact" className="rounded-2xl bg-[#E95A25] px-8 py-4 font-semibold text-white shadow-[0_20px_60px_rgba(233,90,37,0.3)] transition-all duration-300 hover:bg-white hover:text-[#28151B]">
+                Talk to Our Team
+              </Link>
+              <Link href="/facility" className="rounded-2xl border border-white/20 bg-white/10 px-8 py-4 font-semibold text-white backdrop-blur-xl transition-all duration-300 hover:bg-white/20">
+                See Our Facility
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -582,15 +439,9 @@ export default function ServicesClient() {
                 </button>
 
                 <div className="overflow-y-auto max-h-[88vh] custom-scroll">
-                  <div className="relative h-[280px] md:h-[340px] overflow-hidden">
-                    <Image
-                      src={selectedService.image}
-                      alt={selectedService.title}
-                      fill
-                      sizes="100vw"
-                      className="object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                  <div className="relative min-h-[200px] overflow-hidden bg-[#28151B]">
+                    <div className="absolute inset-0 supply-grid opacity-30" />
+                    <selectedService.icon aria-hidden="true" strokeWidth={0.8} className="absolute -right-6 -top-10 h-64 w-64 text-[#E95A25]/15" />
                     <div className="absolute bottom-8 left-8 md:left-10 right-8">
                       <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/10 rounded-full px-4 py-2 mb-5">
                         <div className="w-2 h-2 rounded-full bg-[#E95A25]" />
