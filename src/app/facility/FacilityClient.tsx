@@ -10,6 +10,7 @@ import { Activity, ThermometerSnowflake, PackageCheck, BookOpenText, PillBottle,
 import PageHero from "../components/fx/PageHero";
 import MoleculeField from "../components/fx/MoleculeField";
 import LiveMonitorPanel from "../components/fx/LiveMonitorPanel";
+import HexagonBackdrop from "../components/fx/HexagonBackdrop";
 
 // Animation variants (memoized outside component)
 const fadeInUp: Variants = {
@@ -182,80 +183,96 @@ export default function FacilityClient() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-8 mt-20">
-              {/* LEFT LARGE PANEL - OPTIMIZED: removed hover scale */}
-              <motion.div
-                variants={fadeInUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-                className="relative overflow-hidden rounded-[36px] border border-white/10 min-h-[540px] bg-[#4C292F]"
-              ><Image src="/images/cold-storage.webp" alt="Seveillar cold storage room" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
-
-                <div className="absolute inset-0 bg-gradient-to-t from-[#28151B]/95 via-[#28151B]/45 to-transparent" />
-                <div className="relative z-10 h-full flex flex-col justify-between p-10">
-                  <div className="flex items-start justify-between">
-                    <div className="w-16 h-16 rounded-2xl bg-[#E95A25] flex items-center justify-center shadow-[0_20px_60px_rgba(233,90,37,0.3)]">
-                      <ThermometerSnowflake className="w-8 h-8 text-white" aria-hidden="true" />
-                    </div>
-                    <div className="bg-white/10 backdrop-blur-xl border border-white/10 rounded-2xl px-5 py-3">
-                      <span className="text-white text-sm uppercase tracking-[0.2em]">VALIDATED STORAGE</span>
-                    </div>
+            {/* FEATURED STORAGE PANEL - image and text side by side, no stretching */}
+            <motion.div
+              variants={fadeInUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              className="mt-20 grid grid-cols-1 lg:grid-cols-2 overflow-hidden rounded-[36px] border border-white/10 bg-[#3A1F25]"
+            >
+              <div className="relative aspect-[16/11] lg:aspect-auto lg:min-h-[480px] overflow-hidden bg-[#1E0F13]">
+                <Image src="/images/cold-storage.webp" alt="Seveillar cold storage room" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#28151B]/50 via-transparent to-transparent" />
+                <div className="absolute left-6 top-6 flex items-center gap-3">
+                  <div className="w-14 h-14 rounded-2xl bg-[#E95A25] flex items-center justify-center shadow-[0_20px_60px_rgba(233,90,37,0.3)]">
+                    <ThermometerSnowflake className="w-7 h-7 text-white" aria-hidden="true" />
                   </div>
-                  <div>
-                    <h3 className="text-4xl font-bold text-white leading-tight">Advanced Cold Chain Infrastructure</h3>
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {['15°C – 25°C', '2°C – 8°C', '−15°C – −25°C', '−80°C'].map((range) => (
-                        <span key={range} className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-white backdrop-blur">{range}</span>
-                      ))}
-                    </div>
-                    <p className="mt-6 text-white/70 text-lg leading-relaxed max-w-2xl">
-                      Dedicated temperature-controlled environments designed for pharmaceutical and clinical trial
-                      material storage with uninterrupted monitoring, backup systems, and validated operational controls.
-                    </p>
+                  <div className="bg-[#28151B]/60 backdrop-blur-xl border border-white/10 rounded-2xl px-4 py-2.5">
+                    <span className="text-white text-xs uppercase tracking-[0.2em]">VALIDATED STORAGE</span>
                   </div>
                 </div>
-              </motion.div>
+              </div>
+              <div className="flex flex-col justify-center p-8 md:p-12">
+                <h3 className="text-3xl md:text-4xl font-bold text-white leading-tight">12,000 sq. ft. Dedicated IMP Storage Facility (15°C to 25°C)</h3>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {['15°C – 25°C'].map((range) => (
+                    <span key={range} className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-white backdrop-blur">{range}</span>
+                  ))}
+                </div>
+                <p className="mt-6 whitespace-pre-line text-base md:text-lg leading-relaxed text-white/70">{'A dedicated 12,000 sq. ft. temperature-controlled storage facility designed for the secure storage of Investigational Medicinal Products (IMPs) under controlled ambient conditions of 15°C to 25°C. The facility is equipped with a controlled environmental monitoring system to maintain the required storage conditions and ensure the quality, safety, and integrity of clinical trial supplies.\n\nWith dedicated storage infrastructure, systematic temperature monitoring, and established quality management procedures, we ensure reliable storage and management of IMPs in compliance with applicable regulatory requirements and sponsor-specific requirements.'}</p>
+              </div>
+            </motion.div>
 
-              {/* RIGHT SIDE - OPTIMIZED: reduced scale on hover */}
-              <div className="grid gap-8">
+            {/* STORAGE CARDS - uniform 2 x 2 grid; every image keeps its own proportions */}
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
                 {[
                   {
-                    title: '2°C to 8°C Storage',
-                    desc: 'Controlled cold-room environments for sensitive clinical products.',
+                    title: 'Cold Rooms for storage of IMPs at 2°C to 8°C',
+                    desc: 'Dedicated temperature-controlled cold rooms designed to support the storage, labelling, packaging, and distribution of Investigational Medicinal Products (IMPs) under controlled refrigerated conditions of 2°C to 8°C. Our specialized infrastructure ensures that temperature-sensitive clinical trial supplies are handled and maintained under the required temperature conditions throughout the operational process, preserving product quality and integrity.\n\nSupported by controlled environmental monitoring systems and established quality management procedures, our cold room facilities enable reliable and compliant handling of IMPs in accordance with applicable regulatory and sponsor-specific requirements.',
                     image: '/images/cold-room-2-8.webp',
                     alt: 'Walk-in cold room with shelved clinical trial supply cartons',
                   },
                   {
-                    title: '-20°C Freezer Systems',
-                    desc: 'Deep freezer storage with backup systems and monitoring.',
-                    image: '/images/freezer-20.webp',
-                    alt: 'Row of pharmaceutical-grade freezers',
+                    title: 'Walk-In Deep Freezer for IMP Labelling, Packaging & Storage (−15°C to −25°C)',
+                    desc: 'Dedicated walk-in deep freezer facilities designed to support the storage, labelling, and packaging of temperature-sensitive Investigational Medicinal Products (IMPs) under controlled frozen conditions of −15°C to −25°C. The specialized infrastructure enables handling and processing of IMPs while maintaining the required temperature conditions throughout the operational activities.\n\nEquipped with temperature monitoring systems and supported by established quality management procedures, our facilities ensure controlled handling, product integrity, and reliable execution of clinical trial supply operations in accordance with applicable regulatory and sponsor-specific requirements.',
+                    image: '/images/walk-in-deep-freezer.webp',
+                    alt: 'Walk-in deep freezer room with temperature monitoring equipment',
                   },
                   {
-                    title: 'Real-Time Environmental Monitoring',
-                    desc: 'Continuous environmental monitoring and alarm systems.',
-                    image: '/images/temp-monitoring.webp',
-                    alt: 'Digital temperature monitor reading 5.0°C in a cold room',
+                    title: '−80°C Ultra-Low Temperature (ULT) Freezer for IMP Storage',
+                    desc: 'Dedicated Ultra-Low Temperature (ULT) freezer facilities designed for the secure storage of highly temperature-sensitive Investigational Medicinal Products (IMPs) at temperatures as low as −80°C. These specialized storage solutions provide controlled ultra-low temperature conditions to preserve product stability, quality, and integrity throughout the storage period.\n\nSupported by continuous temperature monitoring, alarm systems, and established quality management procedures, our ULT storage facilities ensure reliable handling and storage of temperature-sensitive clinical trial supplies in accordance with sponsor-specific storage requirements and applicable regulatory standards.',
+                    image: '/images/ult-freezer-80.webp',
+                    alt: 'Ultra-low temperature (ULT) −80°C freezer in the IMP storage area',
+                  },
+                  {
+                    title: '21 CFR Part 11-Compliant Temperature and Relative Humidity Monitoring System',
+                    desc: 'Our facility is equipped with a 21 CFR Part 11-compliant electronic monitoring system for continuous monitoring and recording of temperature and relative humidity across designated storage and operational areas. The system incorporates secure electronic records, audit trails, controlled user access, and alarm notifications to ensure data integrity, traceability, and reliable monitoring of critical environmental parameters.\n\nContinuous monitoring and timely alerts enable prompt identification and management of environmental excursions, supporting regulatory compliance and helping maintain the quality and integrity of Investigational Medicinal Products (IMPs) throughout storage and handling operations.',
+                    image: '/images/temperature-monitoring-system.png',
+                    alt: 'Seveillar room layout and environmental monitoring system',
+                    fit: 'contain',
                   },
                 ].map((item, index) => (
                   <motion.div
                     key={index}
-                    initial={{ opacity: 0, x: 40 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.08 }}
-                    className="group relative overflow-hidden rounded-[30px] border border-white/10 bg-[#4C292F] min-h-[168px]"
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ delay: (index % 2) * 0.08 }}
+                    className="group flex flex-col overflow-hidden rounded-[30px] border border-white/10 bg-[#3A1F25]"
                   >
-                    <Image src={item.image} alt={item.alt} fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-110" />
-                    <div className="absolute inset-0 bg-gradient-to-r from-[#28151B]/90 via-[#28151B]/50 to-transparent" />
-                    <div className="relative z-10 h-full flex flex-col justify-end p-8 max-w-[75%]">
-                      <h3 className="text-2xl font-bold text-white">{item.title}</h3>
-                      <p className="mt-3 text-white/65 leading-relaxed">{item.desc}</p>
+                    <div className="relative aspect-[16/10] overflow-hidden bg-[#1E0F13]">
+                      {item.fit === 'contain' && (
+                        <Image src={item.image} alt="" aria-hidden="true" fill sizes="(max-width: 768px) 100vw, 45vw" className="object-cover scale-125 blur-2xl opacity-40" />
+                      )}
+                      <Image
+                        src={item.image}
+                        alt={item.alt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 45vw"
+                        className={`${item.fit === 'contain' ? 'object-contain p-4' : 'object-cover'} transition-transform duration-[1.4s] ease-out group-hover:scale-105`}
+                      />
+                      {item.fit !== 'contain' && (
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#3A1F25] to-transparent" />
+                      )}
+                    </div>
+                    <div className="flex flex-1 flex-col p-7 md:p-8">
+                      <h3 className="text-xl md:text-2xl font-bold leading-snug text-white">{item.title}</h3>
+                      <div className="mt-4 h-[2px] w-12 rounded-full bg-[#E95A25]" />
+                      <p className="mt-4 whitespace-pre-line text-[15px] md:text-base text-white/65 leading-relaxed">{item.desc}</p>
                     </div>
                   </motion.div>
                 ))}
-              </div>
             </div>
 
           </div>
@@ -377,7 +394,7 @@ export default function FacilityClient() {
                   },
                   {
                     title: 'Bottle Packaging',
-                    desc: 'Automated bottle packaging and secondary packaging systems.',
+                    desc: 'Bottle packaging and secondary packaging systems.',
                     icon: PillBottle,
                   },
                 ].map((item, index) => (
@@ -636,6 +653,8 @@ export default function FacilityClient() {
         {/* FINAL CTA SECTION - OPTIMIZED */}
         {/* ================================================= */}
         <section className="relative overflow-hidden py-32 bg-[#28151B]">
+          <HexagonBackdrop opacity={0.45} />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#28151B]/70 via-[#28151B]/40 to-[#28151B]/80" />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_110%,rgba(233,90,37,0.3),transparent_60%)]" />
           <MoleculeField tone="dark" />
           <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">

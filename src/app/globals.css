@@ -115,6 +115,22 @@ html {
   pointer-events: none;
 }
 
+/* ===== Hexagon facility photo backdrop ===== */
+.sv-hex-backdrop {
+  background-image: url("/images/facility-hexagon-gallery.webp");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: min(1500px, 115%) auto;
+  -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 50%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 80% at 50% 50%, #000 45%, transparent 100%);
+  animation: sv-hex-breathe 30s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes sv-hex-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+@media (max-width: 768px) {
+  .sv-hex-backdrop { background-size: 190% auto; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
