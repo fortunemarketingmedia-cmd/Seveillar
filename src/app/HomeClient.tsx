@@ -133,7 +133,7 @@ export default function HomeClient() {
   ];
 
   const certifications = [
-    "USFDA Audited", "QP Certified", "GDP Compliant"
+    "USFDA Audited", "QP Certified", "GDP Compliant", "GMP Compliant"
   ];
 
   const timelineData = [

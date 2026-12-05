@@ -160,8 +160,7 @@ export default function Footer() {
                   </div>
                   <div className="flex flex-col">
                     <p className="text-[13px] text-[#888888] uppercase tracking-wider mb-0.5">Email Us</p>
-                    <a href="mailto:somnath.sakore@seveillar.com" className="text-[15px] text-[#C8C8C8] hover:text-[#D68B5C] transition-colors duration-300 break-all">somnath.sakore@seveillar.com</a>
-                    <a href="mailto:malharee.sutar@seveillar.com" className="text-[15px] text-[#C8C8C8] hover:text-[#D68B5C] transition-colors duration-300 break-all">malharee.sutar@seveillar.com</a>
+                    <a href="mailto:enquiry@seveillar.com" className="text-[15px] text-[#C8C8C8] hover:text-[#D68B5C] transition-colors duration-300 break-all">enquiry@seveillar.com</a>
                   </div>
                 </div>
 
@@ -171,8 +170,7 @@ export default function Footer() {
                   </div>
                   <div className="flex flex-col">
                     <p className="text-[13px] text-[#888888] uppercase tracking-wider mb-0.5">Call Us</p>
-                    <a href="tel:+919923129073" className="text-[15px] text-[#C8C8C8] hover:text-[#D68B5C] transition-colors duration-300">+91 99231 29073</a>
-                    <a href="tel:+919657527925" className="text-[15px] text-[#C8C8C8] hover:text-[#D68B5C] transition-colors duration-300">+91 96575 27925</a>
+                    <a href="tel:+912138664021" className="text-[15px] text-[#C8C8C8] hover:text-[#D68B5C] transition-colors duration-300">+91 2138 664021</a>
                   </div>
                 </div>
               </div>

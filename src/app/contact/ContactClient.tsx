@@ -118,12 +118,12 @@ export default function ContactClient() {
                   </div>
                 </div>
                 <div className="mt-6 grid gap-3">
-                  <a href="tel:+919923129073" className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-[#1C0F13]/50 px-4 py-3 text-white transition-colors hover:border-[#E95A25]/50">
-                    <Phone className="h-4 w-4 text-[#E95A25]" /> +91 99231 29073
+                  <a href="tel:+912138664021" className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-[#1C0F13]/50 px-4 py-3 text-white transition-colors hover:border-[#E95A25]/50">
+                    <Phone className="h-4 w-4 text-[#E95A25]" /> +91 2138 664021
                     <ArrowRight className="ml-auto h-4 w-4 opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100" />
                   </a>
-                  <a href="mailto:somnath.sakore@seveillar.com" className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-[#1C0F13]/50 px-4 py-3 text-white transition-colors hover:border-[#E95A25]/50">
-                    <Mail className="h-4 w-4 text-[#E95A25]" /> <span className="truncate">somnath.sakore@seveillar.com</span>
+                  <a href="mailto:enquiry@seveillar.com" className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-[#1C0F13]/50 px-4 py-3 text-white transition-colors hover:border-[#E95A25]/50">
+                    <Mail className="h-4 w-4 text-[#E95A25]" /> <span className="truncate">enquiry@seveillar.com</span>
                     <ArrowRight className="ml-auto h-4 w-4 flex-shrink-0 opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100" />
                   </a>
                 </div>
@@ -191,8 +191,7 @@ export default function ContactClient() {
                     </h3>
 
                     <div className="mt-2 flex flex-col gap-1">
-                      <a href="tel:+919923129073" className="text-[#5A3A3E] hover:text-[#E95A25]">+91 99231 29073</a>
-                      <a href="tel:+919657527925" className="text-[#5A3A3E] hover:text-[#E95A25]">+91 96575 27925</a>
+                      <a href="tel:+912138664021" className="text-[#5A3A3E] hover:text-[#E95A25]">+91 2138 664021</a>
                     </div>
                   </div>
                 </motion.div>
@@ -209,8 +208,7 @@ export default function ContactClient() {
                     </h3>
 
                     <div className="mt-2 flex flex-col gap-1 break-all">
-                      <a href="mailto:somnath.sakore@seveillar.com" className="text-[#5A3A3E] hover:text-[#E95A25]">somnath.sakore@seveillar.com</a>
-                      <a href="mailto:malharee.sutar@seveillar.com" className="text-[#5A3A3E] hover:text-[#E95A25]">malharee.sutar@seveillar.com</a>
+                      <a href="mailto:enquiry@seveillar.com" className="text-[#5A3A3E] hover:text-[#E95A25]">enquiry@seveillar.com</a>
                     </div>
                   </div>
                 </motion.div>

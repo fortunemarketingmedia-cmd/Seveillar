@@ -7,11 +7,11 @@ import DnaHelix from "./DnaHelix";
 import MoleculeField from "./MoleculeField";
 
 const scenes = [
-  { icon: PackageSearch, kicker: "01 · Source", title: "Comparator sourcing", line: "Approved global wholesalers, full traceability." },
-  { icon: ShieldCheck, kicker: "02 · Blind", title: "Blinding & labelling", line: "Protocol-specific packs in multilingual labels." },
-  { icon: Thermometer, kicker: "03 · Protect", title: "2°C – 8°C to −80°C", line: "Validated storage under continuous monitoring." },
-  { icon: PackageCheck, kicker: "04 · Release", title: "QP-certified release", line: "IMPs released for EU clinical trials." },
-  { icon: Globe2, kicker: "05 · Deliver", title: "Global distribution", line: "600+ studies supported across continents." },
+  { icon: PackageSearch, kicker: "Source", title: "Comparator sourcing", line: "Approved global wholesalers, full traceability." },
+  { icon: ShieldCheck, kicker: "Blind", title: "Blinding & labelling", line: "Protocol-specific packs in multilingual labels." },
+  { icon: Thermometer, kicker: "Protect", title: "2°C – 8°C to −80°C", line: "Validated storage under continuous monitoring." },
+  { icon: PackageCheck, kicker: "Release", title: "QP-certified release", line: "IMPs released for EU clinical trials." },
+  { icon: Globe2, kicker: "Deliver", title: "Global distribution", line: "600+ studies supported across continents." },
 ];
 
 /**

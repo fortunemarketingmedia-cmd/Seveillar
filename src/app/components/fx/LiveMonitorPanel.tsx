@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 const zones = [
   { name: "Controlled Room", range: "15°C – 25°C", base: 21.2, spread: 0.3 },
   { name: "Cold Room", range: "2°C – 8°C", base: 5.1, spread: 0.2 },
-  { name: "Freezer", range: "−15°C – −25°C", base: -20.4, spread: 0.3 },
-  { name: "Deep Freezer", range: "−80°C", base: -79.6, spread: 0.4 },
+  { name: "Deep Freezer", range: "−15°C – −25°C", base: -20.4, spread: 0.3 },
+  { name: "ULT Freezer", range: "−80°C", base: -79.6, spread: 0.4 },
 ];
 
 /** Glass "control room" panel with gently fluctuating, in-range temperature readouts. */

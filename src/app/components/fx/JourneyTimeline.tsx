@@ -4,7 +4,7 @@ import { motion, useScroll, useSpring } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, type ReactNode } from "react";
-import { ArrowRight, Building2, FileBadge2, Globe2, Handshake, MessagesSquare } from "lucide-react";
+import { ArrowRight, Building2, Globe2, Handshake, MessagesSquare } from "lucide-react";
 import Counter from "./Counter";
 
 /* ---------- bespoke milestone marks (drawn, not stock glyphs) ---------- */
@@ -26,6 +26,15 @@ function SapScreen() {
       <path d="M18 40h12M24 33v7" />
       <text x="24" y="25" textAnchor="middle" fontSize="10" fontWeight="800" fill="currentColor" stroke="none" fontFamily="Arial, sans-serif">SAP</text>
     </svg>
+  );
+}
+
+function EuQpMark() {
+  return (
+    <span className="flex h-10 w-10 flex-col items-center justify-center rounded-full border-2 border-current text-[8px] font-black leading-none">
+      <span className="tracking-tight">EU</span>
+      <span className="mt-0.5 text-[7px] tracking-[0.18em]">QP</span>
+    </span>
   );
 }
 
@@ -83,9 +92,9 @@ const milestones: Milestone[] = [
   },
   {
     year: "2023",
-    title: "QP Certified",
+    title: "EU QP Certified",
     text: "Achieved Qualified Person (QP) Certification, enabling the release of Investigational Medicinal Products (IMPs) for clinical trials in the European Union.",
-    mark: <FileBadge2 size={30} strokeWidth={1.5} />,
+    mark: <EuQpMark />,
   },
   {
     year: "2024",
@@ -133,7 +142,15 @@ export default function JourneyTimeline() {
             className="relative"
           >
             <div className="absolute -inset-3 rounded-[48px] rounded-tr-[140px] border-2 border-[#E95A25]" />
-            <div className="relative h-[320px] overflow-hidden rounded-[40px] rounded-tr-[130px] shadow-[0_30px_80px_rgba(40,21,27,0.18)] md:h-[400px]">
+            <div
+              className="relative isolate h-[320px] overflow-hidden rounded-[40px] rounded-tr-[130px] shadow-[0_30px_80px_rgba(40,21,27,0.18)] md:h-[400px]"
+              style={{
+                /* keeps the rounded corners clipped while the photo zooms (prevents sharp-corner flicker) */
+                clipPath: "inset(0 round 40px 130px 40px 40px)",
+                WebkitMaskImage: "-webkit-radial-gradient(white, black)",
+                transform: "translateZ(0)",
+              }}
+            >
               <Image src="/images/facility-exterior.webp" alt="Seveillar Clinical Supplies Services facility, Ranjangaon MIDC, Pune" fill sizes="(max-width: 1024px) 100vw, 50vw" className="sv-drift object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#28151B]/50 via-transparent to-transparent" />
               <div className="absolute bottom-5 left-5 rounded-2xl bg-white/90 px-5 py-3 backdrop-blur">

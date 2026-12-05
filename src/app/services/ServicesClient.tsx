@@ -291,7 +291,6 @@ export default function ServicesClient() {
                   <div className="absolute inset-0 supply-grid opacity-20" />
                   <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-t from-[#E95A25]/25 to-transparent" />
                   <service.icon aria-hidden="true" strokeWidth={0.8} className="absolute -right-8 -top-8 h-52 w-52 text-white/[0.05] transition-all duration-700 group-hover:rotate-12 group-hover:text-[#E95A25]/15" />
-                  <span className="absolute right-8 top-9 font-mono text-xs tracking-[0.2em] text-white/30">0{index + 1}</span>
 
                   {/* CONTENT */}
                   <div className="relative z-10 flex flex-col justify-end min-h-[360px] p-8">
